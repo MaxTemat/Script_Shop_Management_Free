@@ -97,6 +97,79 @@
                             </div>
                         </div>
                     </div>
+                    <!-- Curves, and turnover by shop (all shops) or share of the best sellers (one shop) -->
+                    <div class="o_shop_grid o_shop_grid_timeline mb-4">
+                        <div class="o_shop_panel o_shop_panel_wide">
+                            <div class="o_shop_panel_title" title="Turnover: tax excluded, net of refunds.">Turnover, purchases and expenses</div>
+                            <div class="o_shop_chart"><canvas t-ref="timelineChart"/></div>
+                        </div>
+                        <div class="o_shop_panel">
+                            <div class="o_shop_panel_title" t-esc="shareTitle"/>
+                            <div class="o_shop_chart"><canvas t-ref="shareChart"/></div>
+                        </div>
+                    </div>
+
+                    <!-- Detail by shop (all shops) or expenses by type (one shop), and the expenses split -->
+                    <div t-if="isAllShops or state.data.expenses.by_type.length" class="o_shop_grid o_shop_grid_detail mb-4"
+                         t-att-style="state.data.expenses.by_type.length ? '' : 'grid-template-columns: minmax(0, 1fr)'">
+                        <div class="o_shop_panel o_shop_panel_wide">
+                            <t t-if="isAllShops">
+                                <div class="o_shop_panel_title">Detail by shop</div>
+                                <table class="o_shop_channels o_shop_detail table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th/>
+                                            <th class="text-end">Turnover</th>
+                                            <th class="text-end">Miscellaneous expenses</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="state.data.by_shop" t-as="line" t-key="line_index">
+                                            <td t-esc="line.name"/>
+                                            <td class="text-end" t-esc="money(line.amount)"/>
+                                            <td class="text-end" t-esc="money(line.expenses)"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <div class="o_shop_panel_title">Expenses by type</div>
+                                <ul class="o_shop_flop list-unstyled mb-0">
+                                    <li t-foreach="state.data.expenses.by_type" t-as="line" t-key="line.id">
+                                        <span class="o_shop_flop_name"><t t-esc="line.name"/> (<t t-esc="line.count"/>)</span>
+                                        <span class="o_shop_flop_qty" t-esc="money(line.amount)"/>
+                                    </li>
+                                </ul>
+                            </t>
+                        </div>
+                        <div t-if="state.data.expenses.by_type.length" class="o_shop_panel">
+                            <div class="o_shop_panel_title">Expenses split</div>
+                            <div class="o_shop_chart o_shop_chart_small"><canvas t-ref="expenseChart"/></div>
+                        </div>
+                    </div>
+
+                    <!-- Best and least selling products -->
+                    <div class="o_shop_grid o_shop_grid_products">
+                        <div class="o_shop_panel o_shop_panel_wide">
+                            <div class="o_shop_panel_title">Best-selling products</div>
+                            <div class="o_shop_chart o_shop_chart_small"><canvas t-ref="topChart"/></div>
+                            <p t-if="!state.data.top_products.length" class="text-muted mb-0">
+                                No sales over this period.
+                            </p>
+                        </div>
+                        <div class="o_shop_panel">
+                            <div class="o_shop_panel_title">Least-selling products</div>
+                            <ul class="o_shop_flop list-unstyled mb-0">
+                                <li t-foreach="state.data.flop_products" t-as="product" t-key="product.id">
+                                    <span class="o_shop_flop_name" t-esc="product.name"/>
+                                    <span class="o_shop_flop_qty" t-esc="product.qty"/>
+                                </li>
+                            </ul>
+                            <p t-if="!state.data.flop_products.length" class="text-muted mb-0">
+                                No product assigned to this shop.
+                            </p>
+                        </div>
+                    </div>
                 </t>
                 <div t-else="" class="text-muted">Loading…</div>
             </t>

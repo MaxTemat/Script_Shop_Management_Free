@@ -84,6 +84,18 @@ msgid "Available in Shops"
 msgstr ""
 
 #. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
+msgid "Best sellers share"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Best-selling products"
+msgstr ""
+
+#. module: script_shop_management
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
 msgid "Cancel"
 msgstr ""
@@ -134,6 +146,18 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
 msgid "Confirmed"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "confirmed expense(s)"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "confirmed order(s)"
 msgstr ""
 
 #. module: script_shop_management
@@ -191,6 +215,12 @@ msgid "Destination Shop"
 msgstr ""
 
 #. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Detail by shop"
+msgstr ""
+
+#. module: script_shop_management
 #: model:ir.model.fields,field_description:script_shop_management.field_pos_config__display_name
 #: model:ir.model.fields,field_description:script_shop_management.field_pos_order__display_name
 #: model:ir.model.fields,field_description:script_shop_management.field_product_product__display_name
@@ -213,6 +243,11 @@ msgstr ""
 #. module: script_shop_management
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
 msgid "Drafts"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
+msgid "e.g. Fridge repair"
 msgstr ""
 
 #. module: script_shop_management
@@ -250,6 +285,18 @@ msgstr ""
 #: model:ir.ui.menu,name:script_shop_management.menu_shop_expenses
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_list
 msgid "Expenses"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Expenses by type"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Expenses split"
 msgstr ""
 
 #. module: script_shop_management
@@ -293,13 +340,13 @@ msgid "If checked, some messages have a delivery error."
 msgstr ""
 
 #. module: script_shop_management
-#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_is_follower
-msgid "Is Follower"
+#: model:ir.model.fields,field_description:script_shop_management.field_pos_config__is_shop
+msgid "Is a Shop"
 msgstr ""
 
 #. module: script_shop_management
-#: model:ir.model.fields,field_description:script_shop_management.field_pos_config__is_shop
-msgid "Is a Shop"
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_is_follower
+msgid "Is Follower"
 msgstr ""
 
 #. module: script_shop_management
@@ -312,6 +359,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__write_date
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Least-selling products"
 msgstr ""
 
 #. module: script_shop_management
@@ -328,13 +381,13 @@ msgstr ""
 #. module: script_shop_management
 #. odoo-javascript
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "Local"
+msgid "Local sales"
 msgstr ""
 
 #. module: script_shop_management
 #. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "Local sales"
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
+msgid "Local turnover"
 msgstr ""
 
 #. module: script_shop_management
@@ -372,6 +425,18 @@ msgstr ""
 #. module: script_shop_management
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__name
 msgid "Name"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "No product assigned to this shop."
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "No sales over this period."
 msgstr ""
 
 #. module: script_shop_management
@@ -438,6 +503,12 @@ msgstr ""
 
 #. module: script_shop_management
 #. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "order(s),"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
 #: model:ir.actions.act_window,name:script_shop_management.shop_pos_order_action
 #: model:ir.actions.server,name:script_shop_management.shop_pos_order_server_action
 #: model:ir.ui.menu,name:script_shop_management.menu_shop_orders
@@ -483,10 +554,11 @@ msgstr ""
 
 #. module: script_shop_management
 #. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
 #: model:ir.actions.act_window,name:script_shop_management.shop_purchase_order_action
 #: model:ir.actions.server,name:script_shop_management.shop_purchase_order_server_action
 #: model:ir.ui.menu,name:script_shop_management.menu_shop_purchase
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
 msgid "Purchases"
 msgstr ""
 
@@ -538,6 +610,12 @@ msgid "Reference"
 msgstr ""
 
 #. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "refund(s)"
+msgstr ""
+
+#. module: script_shop_management
 #: model:shop.expense.type,name:script_shop_management.expense_type_rent
 msgid "Rent"
 msgstr ""
@@ -545,11 +623,6 @@ msgstr ""
 #. module: script_shop_management
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
 msgid "Reset to Draft"
-msgstr ""
-
-#. module: script_shop_management
-#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_has_sms_error
-msgid "SMS Delivery error"
 msgstr ""
 
 #. module: script_shop_management
@@ -633,6 +706,12 @@ msgstr ""
 #. module: script_shop_management
 #. odoo-javascript
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "shop(s)"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
 msgid "Shops"
 msgstr ""
 
@@ -640,6 +719,11 @@ msgstr ""
 #: model:ir.model.fields,help:script_shop_management.field_product_product__shop_ids
 #: model:ir.model.fields,help:script_shop_management.field_product_template__shop_ids
 msgid "Shops where this product is sold."
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_has_sms_error
+msgid "SMS Delivery error"
 msgstr ""
 
 #. module: script_shop_management
@@ -730,14 +814,50 @@ msgid "Transfer"
 msgstr ""
 
 #. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "transfer(s) received"
+msgstr ""
+
+#. module: script_shop_management
 #: model:shop.expense.type,name:script_shop_management.expense_type_transport
 msgid "Transport"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Turnover"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
+msgid "Turnover by shop"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Turnover, purchases and expenses"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Turnover: tax excluded, net of refunds."
 msgstr ""
 
 #. module: script_shop_management
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__type_id
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
 msgid "Type"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "unit(s),"
 msgstr ""
 
 #. module: script_shop_management
@@ -751,63 +871,16 @@ msgid "Vendor"
 msgstr ""
 
 #. module: script_shop_management
-#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__website_message_ids
-msgid "Website Messages"
-msgstr ""
-
-#. module: script_shop_management
 #: model:ir.model.fields,help:script_shop_management.field_shop_expense__website_message_ids
 msgid "Website communication history"
 msgstr ""
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: script_shop_management
 #: model:ir.model.fields,help:script_shop_management.field_shop_expense__partner_id
 msgid "Who was paid."
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "confirmed expense(s)"
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "confirmed order(s)"
-msgstr ""
-
-#. module: script_shop_management
-#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
-msgid "e.g. Fridge repair"
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "order(s),"
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "refund(s)"
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "shop(s)"
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "transfer(s) received"
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "unit(s),"
 msgstr ""

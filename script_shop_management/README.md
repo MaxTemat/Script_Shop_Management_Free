@@ -6,7 +6,7 @@
 <p align="center"><b>Version gratuite</b> &middot; Odoo 19.0 &middot; LGPL-3</p>
 
 Gérez vos **boutiques locales** (points de vente) depuis une seule application Odoo : les produits de chaque boutique,
-les achats et les dépenses par boutique, deux profils (Utilisateur et Responsable) et un tableau de bord simple.
+les achats et les dépenses par boutique, deux profils (Utilisateur et Responsable) et un tableau de bord avec graphiques.
 
 ## Fonctionnalités
 
@@ -25,6 +25,8 @@ les achats et les dépenses par boutique, deux profils (Utilisateur et Responsab
   - *Responsable* (le gérant) : voit tout, toutes boutiques confondues, ouvre le tableau de bord, annule, configure.
   - Les applications natives (Point de vente, Achats) restent inchangées : clôture de caisse, remboursements et
     réceptions fonctionnent normalement, même avec plusieurs vendeurs.
+- **Graphiques** : courbes du CA, des achats et des dépenses, CA par boutique, dépenses par type, détail par
+  boutique, produits les plus et les moins vendus.
 - **Tableau de bord** (Responsable) : une carte par boutique et une carte « Toutes les boutiques », sélecteur de période,
   quatre indicateurs (achats, ventes locales, stock, dépenses diverses). Un clic ouvre la liste filtrée.
 - **Langues** : anglais et français.
@@ -32,7 +34,7 @@ les achats et les dépenses par boutique, deux profils (Utilisateur et Responsab
 ## Besoin de plus ?
 
 **Script Shop Management Pro** (extension payante) ajoute les boutiques en ligne liées à vos boutiques locales, le stock
-partagé, le menu Commandes unifié (caisse + site), le tableau de bord du stock, les courbes, la comparaison
+partagé, le menu Commandes unifié (caisse + site), le tableau de bord du stock, la comparaison
 en ligne contre local, et surtout la **comptabilité** : dépenses avec facture fournisseur et paiement, pertes de produits
 sorties du stock, dettes clients et fournisseurs, CA réel encaissé et **bénéfice net estimé**.
 

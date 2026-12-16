@@ -9,6 +9,7 @@ from odoo.fields import Domain
 
 SOLD_STATES = ('paid', 'done', 'invoiced')
 PURCHASE_STATES = ('purchase', 'done')
+TOP_LIMIT = 5
 
 
 class ShopDashboard(models.AbstractModel):
@@ -90,6 +91,10 @@ class ShopDashboard(models.AbstractModel):
             'sales': self._get_sales(**scope),
             'stock': self._get_stock(**scope),
             'expenses': self._get_expenses(**scope),
+            'timeline': self._get_timeline(**scope),
+            'by_shop': self._get_by_shop(**scope) if not (shop_id or website_id) else [],
+            'top_products': self._get_products(most=True, **scope),
+            'flop_products': self._get_products(most=False, **scope),
         }
         data.update(self._get_extra_data(shop_id=shop_id, website_id=website_id, **scope))
         return data
@@ -204,3 +209,101 @@ class ShopDashboard(models.AbstractModel):
             by_type.append({'id': expense_type.id, 'name': expense_type.name, 'amount': amount, 'count': count})
         by_type.sort(key=lambda line: -line['amount'])
         return {'amount': sum(expenses.mapped('amount')), 'count': len(expenses), 'by_type': by_type}
+
+    # --------------------------------------------------------------------- timeline
+
+    @api.model
+    def _get_timeline_bucket(self, start, end):
+        """Points of the curves: one per day, or per month on long periods.
+
+        Returns the list of the points, the function giving the point of a local day, and the label format.
+        """
+        first, last = self._get_day_range(start, end)
+        monthly = (last - first).days > 62
+        bucket = (lambda day: day.replace(day=1)) if monthly else (lambda day: day)
+        keys, day = [], first
+        while day <= last:
+            if not keys or bucket(day) != keys[-1]:
+                keys.append(bucket(day))
+            day += timedelta(days=1)
+        return keys, bucket, '%m/%Y' if monthly else '%d/%m'
+
+    @api.model
+    def _get_curve(self, start, end, values):
+        """Curve of (date, amount) pairs. A datetime is in UTC, a date is already a local day."""
+        tz = pytz.timezone(self.env.user.tz or 'UTC')
+        keys, bucket, _label_format = self._get_timeline_bucket(start, end)
+        curve = dict.fromkeys(keys, 0.0)
+        for day, amount in values:
+            if isinstance(day, datetime):
+                day = pytz.utc.localize(day).astimezone(tz).date()
+            curve[bucket(day)] += amount
+        return [round(curve[key], 2) for key in keys]
+
+    @api.model
+    def _get_timeline(self, shops, start, end, **kw):
+        """Turnover of the shops (tax excluded, net of refunds), purchases and expenses over the period."""
+        keys, _bucket, label_format = self._get_timeline_bucket(start, end)
+        return {
+            'labels': [key.strftime(label_format) for key in keys],
+            'sales': self._get_curve(start, end, [
+                (order.date_order, order.amount_total - order.amount_tax)
+                for order in self._get_sold_orders(shops, start, end)]),
+            'purchases': self._get_curve(start, end, [
+                (order.date_approve, order.amount_total)
+                for order in self._get_purchase_orders(shops, start, end, **kw)]),
+            'expenses': self._get_curve(start, end, [
+                (expense.date, expense.amount)
+                for expense in self._get_confirmed_expenses(shops, start, end, **kw)]),
+        }
+
+    # ---------------------------------------------------------------------- by shop
+
+    @api.model
+    def _get_by_shop(self, shops, start, end, **kw):
+        """Turnover (tax excluded) and expenses of each shop, for the "all shops" card."""
+        orders = self._get_sold_orders(shops, start, end)
+        result = []
+        for shop in shops:
+            shop_orders = orders.filtered(lambda order: order.config_id == shop)
+            result.append({
+                'id': shop.id,
+                'name': shop.name,
+                'amount': round(sum(shop_orders.mapped('amount_total')) - sum(shop_orders.mapped('amount_tax')), 2),
+                'expenses': self._get_expenses(shop, start, end)['amount'],
+            })
+        return result
+
+    # --------------------------------------------------------------------- products
+
+    @api.model
+    def _get_sold_quantities(self, shops, start, end, **kw):
+        """Quantity sold by product id."""
+        lines = self.env['pos.order.line']._read_group([
+            ('order_id.config_id', 'in', shops.ids),
+            ('order_id.state', 'in', SOLD_STATES),
+            ('order_id.date_order', '>=', start),
+            ('order_id.date_order', '<', end),
+        ], ['product_id'], ['qty:sum'])
+        return {product.id: qty for product, qty in lines}
+
+    @api.model
+    def _get_catalog_domain(self, shops, **kw):
+        """Products assigned to the shops."""
+        return Domain('product_tmpl_id.shop_ids', 'in', shops.ids)
+
+    @api.model
+    def _get_products(self, shops, start, end, most, **kw):
+        """Most (or least) sold products over the period, zero sales included in the least sold ones."""
+        sold = self._get_sold_quantities(shops, start, end, **kw)
+        if most:
+            ranking = sorted((item for item in sold.items() if item[1] > 0), key=lambda item: -item[1])
+        else:
+            # Products assigned to the shops but never (or hardly) sold come first
+            catalog = self.env['product.product'].search(self._get_catalog_domain(shops, **kw))
+            ranking = sorted(((product.id, sold.get(product.id, 0)) for product in catalog),
+                             key=lambda item: item[1])
+        ranking = ranking[:TOP_LIMIT]
+        names = {product.id: product.display_name
+                 for product in self.env['product.product'].sudo().browse([item[0] for item in ranking])}
+        return [{'id': product_id, 'name': names[product_id], 'qty': qty} for product_id, qty in ranking]

@@ -5,6 +5,7 @@ $shop-sky: #0ea5e9;
 
 .o_shop_dashboard {
     height: 100%;
+    overflow-x: hidden;
     background: linear-gradient(180deg, rgba(99, 102, 241, 0.06), transparent 240px), var(--o-view-background-color, #fff);
 
     .o_shop_title {
@@ -238,5 +239,78 @@ $shop-sky: #0ea5e9;
         &.o_shop_kpi_sales { --shop-kpi-accent: linear-gradient(90deg, #{$shop-indigo}, #8b5cf6); }
         &.o_shop_kpi_stock { --shop-kpi-accent: linear-gradient(90deg, #{$shop-sky}, #3b82f6); }
         &.o_shop_kpi_expenses { --shop-kpi-accent: linear-gradient(90deg, #ef4444, #f97316); }
+    }
+
+    // ---- Chart panels
+    .o_shop_grid {
+        display: grid;
+        // minmax(0, ...): a canvas must never widen its column
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 1rem;
+        min-width: 0;
+        max-width: 100%;
+
+        @media (max-width: 991px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .o_shop_panel {
+        min-width: 0;
+        padding: 1.1rem 1.25rem;
+        border-radius: 18px;
+        background: var(--o-view-background-color, #fff);
+        border: 1px solid rgba(128, 128, 128, 0.18);
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+
+        .o_shop_panel_title {
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .o_shop_chart {
+            position: relative;
+            min-width: 0;
+            height: 300px;
+
+            canvas {
+                max-width: 100%;
+            }
+
+            &.o_shop_chart_small {
+                height: 260px;
+            }
+        }
+    }
+
+    .o_shop_flop li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.55rem 0;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+
+        &:last-child {
+            border-bottom: 0;
+        }
+
+        .o_shop_flop_qty {
+            min-width: 2rem;
+            padding: 0.1rem 0.6rem;
+            border-radius: 999px;
+            text-align: center;
+            font-weight: 600;
+            color: #b45309;
+            background: rgba(245, 158, 11, 0.18);
+        }
+    }
+
+    // On a phone, a wide table scrolls inside its panel
+    .o_shop_channels {
+        @media (max-width: 575px) {
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
     }
 }

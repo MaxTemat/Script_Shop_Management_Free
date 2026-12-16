@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Script Shop Management',
-    'version': '19.0.3.0.0',
+    'version': '19.0.3.1.0',
     'summary': "Manage your local shops from one place: products per shop, purchases, expenses, "
-               "User and Manager profiles and a simple dashboard",
+               "User and Manager profiles and a dashboard with charts",
     'description': """
 Script Shop Management
 ======================
@@ -18,10 +18,14 @@ Manage your local shops (Point of Sale configurations) from a single Odoo applic
   purchases and expenses.
 * Dashboard for the managers: one card per shop (and one for all shops) with a period selector, purchases,
   local sales, stock and expenses. Indicators open the matching lists.
+* Charts: turnover, purchases and expenses curves, turnover by shop, expenses by type, detail by shop,
+  best and least selling products.
+* Charts: turnover, purchases and expenses curves, turnover by shop, expenses by type, detail by shop,
+  best and least selling products.
 * Dedicated Purchases, Orders and Expenses menus with quick search by shop, product and user.
 * English and French translations.
 
-Looking for online shops, shared stock, charts, expenses and debts linked to the accounting, the real
+Looking for online shops, shared stock, online sales analysis, expenses and debts linked to the accounting, the real
 turnover collected and the estimated net profit? See the paid extension "Script Shop Management Pro".
 """,
     'author': 'Script Consulting',
@@ -46,6 +50,7 @@ turnover collected and the estimated net profit? See the paid extension "Script 
     ],
     'images': [
         'static/description/screenshot_2_dashboard.jpg',
+        'static/description/screenshot_5_charts.jpg',
         'static/description/screenshot_1_shops.jpg',
         'static/description/screenshot_3_purchases.jpg',
         'static/description/screenshot_4_expenses.jpg',

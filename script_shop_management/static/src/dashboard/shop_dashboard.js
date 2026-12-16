@@ -1,4 +1,5 @@
-import { Component, onWillStart, useState } from "@odoo/owl";
+import { Component, onWillStart, onWillUnmount, useEffect, useRef, useState } from "@odoo/owl";
+import { loadBundle } from "@web/core/assets";
 import { registry } from "@web/core/registry";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
@@ -6,6 +7,8 @@ import { formatMonetary } from "@web/views/fields/formatters";
 import { standardActionServiceProps } from "@web/webclient/actions/action_service";
 
 const { DateTime } = luxon;
+
+export const PALETTE = ["#6366f1", "#10b981", "#f59e0b", "#ec4899", "#0ea5e9", "#8b5cf6", "#ef4444"];
 
 export class ShopDashboard extends Component {
     static template = "script_shop_management.ShopDashboard";
@@ -30,9 +33,25 @@ export class ShopDashboard extends Component {
             data: null,
             loading: false,
         });
+        this.timelineRef = useRef("timelineChart");
+        this.shareRef = useRef("shareChart");
+        this.expenseRef = useRef("expenseChart");
+        this.topRef = useRef("topChart");
+        this.charts = [];
         onWillStart(async () => {
-            this.state.shops = await this.orm.call("shop.dashboard", "get_shops", []);
+            const [shops] = await Promise.all([
+                this.orm.call("shop.dashboard", "get_shops", []),
+                loadBundle("web.chartjs_lib"),
+            ]);
+            this.state.shops = shops;
         });
+        useEffect(
+            () => {
+                this.renderCharts();
+            },
+            () => [this.state.data]
+        );
+        onWillUnmount(() => this.destroyCharts());
     }
 
     // ------------------------------------------------------------------ navigation
@@ -43,6 +62,7 @@ export class ShopDashboard extends Component {
     }
 
     backToShops() {
+        this.destroyCharts();
         this.state.shop = null;
         this.state.data = null;
     }
@@ -142,6 +162,150 @@ export class ShopDashboard extends Component {
                 ...this.shopDomain,
             ],
         });
+    }
+
+    // ---------------------------------------------------------------------- charts
+
+    get shareTitle() {
+        return this.isAllShops ? _t("Turnover by shop") : _t("Best sellers share");
+    }
+
+    destroyCharts() {
+        for (const chart of this.charts) {
+            chart.destroy();
+        }
+        this.charts = [];
+    }
+
+    lineDataset(label, values, color, background) {
+        return {
+            label,
+            data: values,
+            borderColor: color,
+            backgroundColor: background,
+            fill: true,
+            tension: 0.4,
+            borderWidth: 3,
+            pointRadius: 0,
+            pointHoverRadius: 6,
+        };
+    }
+
+    /** Curves of the first chart. `gradient` gives the background of a color. Extensions add their own curves. */
+    getTimelineDatasets(data, gradient) {
+        return [
+            this.lineDataset(_t("Local turnover"), data.timeline.sales, PALETTE[0], gradient(PALETTE[0])),
+            this.lineDataset(_t("Purchases"), data.timeline.purchases, PALETTE[2], gradient(PALETTE[2])),
+            {
+                ...this.lineDataset(_t("Miscellaneous expenses"), data.timeline.expenses, PALETTE[6], "transparent"),
+                fill: false,
+                borderDash: [6, 4],
+                borderWidth: 2,
+            },
+        ];
+    }
+
+    /** Doughnut of {name, value} items; `format` writes the value in the tooltip. */
+    addDoughnut(ref, items, format, colors = PALETTE) {
+        if (!ref.el) {
+            return;
+        }
+        this.charts.push(
+            new Chart(ref.el, {
+                type: "doughnut",
+                data: {
+                    labels: items.map((i) => i.name),
+                    datasets: [
+                        { data: items.map((i) => i.value), backgroundColor: colors, borderWidth: 0, hoverOffset: 8 },
+                    ],
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    cutout: "68%",
+                    plugins: {
+                        legend: { position: "bottom", labels: { usePointStyle: true } },
+                        tooltip: { callbacks: { label: (item) => `${item.label}: ${format(item.parsed)}` } },
+                    },
+                },
+            })
+        );
+    }
+
+    renderCharts() {
+        this.destroyCharts();
+        const data = this.state.data;
+        if (!data || !this.timelineRef.el || !window.Chart) {
+            return;
+        }
+        const gridColor = "rgba(128, 128, 128, 0.15)";
+        Chart.defaults.color = getComputedStyle(document.body).color || "#374151";
+        Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+        const money = (value) => this.money(value);
+
+        // Turnover, purchases and expenses: smooth curves
+        const ctx = this.timelineRef.el.getContext("2d");
+        const gradient = (color) => {
+            const g = ctx.createLinearGradient(0, 0, 0, 300);
+            g.addColorStop(0, color + "66");
+            g.addColorStop(1, color + "00");
+            return g;
+        };
+        this.charts.push(
+            new Chart(this.timelineRef.el, {
+                type: "line",
+                data: { labels: data.timeline.labels, datasets: this.getTimelineDatasets(data, gradient) },
+                options: {
+                    maintainAspectRatio: false,
+                    interaction: { mode: "index", intersect: false },
+                    plugins: {
+                        legend: { position: "top", align: "end", labels: { usePointStyle: true } },
+                        tooltip: {
+                            callbacks: { label: (item) => `${item.dataset.label}: ${money(item.parsed.y)}` },
+                        },
+                    },
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { beginAtZero: true, grid: { color: gridColor }, border: { display: false } },
+                    },
+                },
+            })
+        );
+
+        // Turnover by shop (all shops) or share of the best sellers (one shop), and expenses by type
+        if (this.isAllShops) {
+            this.addDoughnut(this.shareRef, data.by_shop.map((s) => ({ name: s.name, value: s.amount })), money);
+        } else {
+            this.addDoughnut(this.shareRef, data.top_products.map((p) => ({ name: p.name, value: p.qty })), String);
+        }
+        this.addDoughnut(this.expenseRef, data.expenses.by_type.map((t) => ({ name: t.name, value: t.amount })), money);
+
+        // Best sellers: rounded horizontal bars
+        this.charts.push(
+            new Chart(this.topRef.el, {
+                type: "bar",
+                data: {
+                    labels: data.top_products.map((p) => p.name),
+                    datasets: [
+                        {
+                            data: data.top_products.map((p) => p.qty),
+                            backgroundColor: PALETTE[1],
+                            borderRadius: 8,
+                            borderSkipped: false,
+                            barThickness: 18,
+                        },
+                    ],
+                },
+                options: {
+                    indexAxis: "y",
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: gridColor }, border: { display: false } },
+                        y: { grid: { display: false } },
+                    },
+                },
+            })
+        );
     }
 }
 
