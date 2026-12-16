@@ -193,5 +193,50 @@ $shop-sky: #0ea5e9;
         &.o_shop_kpi_purchases .o_shop_kpi_icon { background: linear-gradient(135deg, $shop-amber, #f97316); }
         &.o_shop_kpi_sales .o_shop_kpi_icon { background: linear-gradient(135deg, $shop-indigo, #8b5cf6); }
         &.o_shop_kpi_stock .o_shop_kpi_icon { background: linear-gradient(135deg, $shop-sky, #3b82f6); }
+        &.o_shop_kpi_expenses .o_shop_kpi_icon { background: linear-gradient(135deg, #ef4444, #f97316); }
+    }
+
+    // ---- KPI cards: equal heights, the amounts never overflow, a coloured accent along the top
+    .o_shop_kpis {
+        grid-auto-rows: 1fr;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .o_shop_kpi {
+        position: relative;
+        overflow: hidden;
+        min-height: 112px;
+
+        > div:last-child {
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .o_shop_kpi_value {
+            font-size: clamp(1.15rem, 1.4vw, 1.55rem);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .o_shop_kpi_hint {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 4px;
+            background: var(--shop-kpi-accent, linear-gradient(90deg, $shop-indigo, $shop-sky));
+        }
+        &.o_shop_kpi_purchases { --shop-kpi-accent: linear-gradient(90deg, #{$shop-amber}, #f97316); }
+        &.o_shop_kpi_sales { --shop-kpi-accent: linear-gradient(90deg, #{$shop-indigo}, #8b5cf6); }
+        &.o_shop_kpi_stock { --shop-kpi-accent: linear-gradient(90deg, #{$shop-sky}, #3b82f6); }
+        &.o_shop_kpi_expenses { --shop-kpi-accent: linear-gradient(90deg, #ef4444, #f97316); }
     }
 }

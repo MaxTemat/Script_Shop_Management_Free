@@ -5,6 +5,7 @@ import pytz
 
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError
+from odoo.fields import Domain
 
 SOLD_STATES = ('paid', 'done', 'invoiced')
 PURCHASE_STATES = ('purchase', 'done')
@@ -23,8 +24,9 @@ class ShopDashboard(models.AbstractModel):
 
     @api.model
     def _check_access_group(self):
-        if not self.env.user.has_group('script_shop_management.group_shop_user'):
-            raise AccessError(_("You are not allowed to access the shop dashboard."))
+        """The dashboard shows the sales of the shops: managers only, the users record."""
+        if not self.env.user.has_group('script_shop_management.group_shop_manager'):
+            raise AccessError(_("Only a manager can open the shop dashboard."))
 
     @api.model
     def _get_shops(self):
@@ -87,6 +89,7 @@ class ShopDashboard(models.AbstractModel):
             'purchases': self._get_purchases(**scope),
             'sales': self._get_sales(**scope),
             'stock': self._get_stock(**scope),
+            'expenses': self._get_expenses(**scope),
         }
         data.update(self._get_extra_data(shop_id=shop_id, website_id=website_id, **scope))
         return data
@@ -166,3 +169,38 @@ class ShopDashboard(models.AbstractModel):
             'value': sum(q.quantity * q.product_id.standard_price for q in quants),
             'received_transfers': received,
         }
+
+    # --------------------------------------------------------------------- expenses
+
+    @api.model
+    def _get_day_range(self, start, end):
+        """First and last local day of a period given in UTC."""
+        tz = pytz.timezone(self.env.user.tz or 'UTC')
+        first = pytz.utc.localize(start).astimezone(tz).date()
+        last = pytz.utc.localize(end - timedelta(seconds=1)).astimezone(tz).date()
+        return first, last
+
+    @api.model
+    def _get_expense_shop_domain(self, shops, **kw):
+        return Domain('shop_id', 'in', shops.ids)
+
+    @api.model
+    def _get_confirmed_expenses(self, shops, start, end, **kw):
+        first, last = self._get_day_range(start, end)
+        return self.env['shop.expense'].search(Domain([
+            ('state', '=', 'confirmed'),
+            ('date', '>=', first),
+            ('date', '<=', last),
+            ('company_id', 'in', self.env.companies.ids),
+        ]) & Domain(self._get_expense_shop_domain(shops, **kw)))
+
+    @api.model
+    def _get_expenses(self, shops, start, end, **kw):
+        """Confirmed expenses of the period, and their split by type."""
+        expenses = self._get_confirmed_expenses(shops, start, end, **kw)
+        by_type = []
+        for expense_type, amount, count in self.env['shop.expense']._read_group(
+                [('id', 'in', expenses.ids)], ['type_id'], ['amount:sum', '__count']):
+            by_type.append({'id': expense_type.id, 'name': expense_type.name, 'amount': amount, 'count': count})
+        by_type.sort(key=lambda line: -line['amount'])
+        return {'amount': sum(expenses.mapped('amount')), 'count': len(expenses), 'by_type': by_type}

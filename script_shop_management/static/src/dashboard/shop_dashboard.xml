@@ -66,7 +66,7 @@
                             </div>
                         </div>
                         <div class="o_shop_kpi o_shop_kpi_sales" role="button"
-                             t-on-click="() => this.openList('point_of_sale.action_pos_pos_form', 'config_id')">
+                             t-on-click="() => this.openList('shop_pos_order_action', 'config_id')">
                             <div class="o_shop_kpi_icon"><i class="fa fa-shopping-cart"/></div>
                             <div>
                                 <div class="o_shop_kpi_label">Local sales</div>
@@ -86,6 +86,14 @@
                                     <t t-esc="state.data.stock.quantity"/> unit(s),
                                     <t t-esc="state.data.stock.received_transfers"/> transfer(s) received
                                 </div>
+                            </div>
+                        </div>
+                        <div class="o_shop_kpi o_shop_kpi_expenses" role="button" t-on-click="() => this.openExpenses()">
+                            <div class="o_shop_kpi_icon"><i class="fa fa-money"/></div>
+                            <div>
+                                <div class="o_shop_kpi_label">Miscellaneous expenses</div>
+                                <div class="o_shop_kpi_value" t-esc="money(state.data.expenses.amount)"/>
+                                <div class="o_shop_kpi_hint"><t t-esc="state.data.expenses.count"/> confirmed expense(s)</div>
                             </div>
                         </div>
                     </div>

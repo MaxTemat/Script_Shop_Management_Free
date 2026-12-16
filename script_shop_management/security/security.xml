@@ -6,11 +6,13 @@
         <field name="category_id" ref="base.module_category_sales"/>
     </record>
 
-    <!-- User: sees the dashboard and the purchases of the shops -->
+    <!-- User: records the sales, purchases and expenses of the shops, only sees what he recorded himself -->
     <record id="group_shop_user" model="res.groups">
         <field name="name">User</field>
         <field name="sequence">10</field>
         <field name="privilege_id" ref="res_groups_privilege_shop_management"/>
+        <field name="comment">Records the sales, the purchases and the expenses of the shops, and only sees what he
+recorded himself in the menus of the module. No dashboard, no configuration.</field>
         <field name="implied_ids" eval="[
             (4, ref('point_of_sale.group_pos_user')),
             (4, ref('purchase.group_purchase_user')),
@@ -18,11 +20,13 @@
         ]"/>
     </record>
 
-    <!-- Manager: also sets up the shops (shop flag, image, products of each shop) -->
+    <!-- Manager: sees everything, opens the dashboard, corrects and sets up the shops -->
     <record id="group_shop_manager" model="res.groups">
         <field name="name">Manager</field>
         <field name="sequence">20</field>
         <field name="privilege_id" ref="res_groups_privilege_shop_management"/>
+        <field name="comment">Everything a user does, sees the records of all the users and all the shops, opens the
+dashboard, cancels the expenses and sets up the shops and the expense types.</field>
         <field name="implied_ids" eval="[
             (4, ref('group_shop_user')),
             (4, ref('point_of_sale.group_pos_manager')),
@@ -30,5 +34,45 @@
             (4, ref('stock.group_stock_manager')),
         ]"/>
         <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Expenses: multi-company -->
+    <record id="shop_expense_type_company_rule" model="ir.rule">
+        <field name="name">Shop expense type: multi-company</field>
+        <field name="model_id" ref="model_shop_expense_type"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="shop_expense_company_rule" model="ir.rule">
+        <field name="name">Shop expense: multi-company</field>
+        <field name="model_id" ref="model_shop_expense"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- User: only what he recorded himself. Manager: everything (the rules of a user's groups add up). -->
+    <record id="shop_expense_user_read_rule" model="ir.rule">
+        <field name="name">Shop expense: user sees his own</field>
+        <field name="model_id" ref="model_shop_expense"/>
+        <field name="groups" eval="[(4, ref('group_shop_user'))]"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="shop_expense_user_write_rule" model="ir.rule">
+        <field name="name">Shop expense: user changes his own drafts</field>
+        <field name="model_id" ref="model_shop_expense"/>
+        <field name="groups" eval="[(4, ref('group_shop_user'))]"/>
+        <field name="domain_force">[('user_id', '=', user.id), ('state', '=', 'draft')]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="shop_expense_manager_rule" model="ir.rule">
+        <field name="name">Shop expense: manager sees and changes all</field>
+        <field name="model_id" ref="model_shop_expense"/>
+        <field name="groups" eval="[(4, ref('group_shop_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
     </record>
 </odoo>

@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Script Shop Management',
-    'version': '19.0.1.0.0',
-    'summary': "Manage your local shops from one place: products per shop, purchases and a simple dashboard",
+    'version': '19.0.3.0.0',
+    'summary': "Manage your local shops from one place: products per shop, purchases, expenses, "
+               "User and Manager profiles and a simple dashboard",
     'description': """
 Script Shop Management
 ======================
@@ -11,13 +12,17 @@ Manage your local shops (Point of Sale configurations) from a single Odoo applic
 * Flag any Point of Sale as a shop and give it an image.
 * Choose in which shops each product is available: a shop's cash register only loads its own products.
 * Set a destination shop on purchase orders and stock transfers.
-* Dashboard: one card per shop (and one for all shops) with a period selector, purchases, local sales
-  and stock. Indicators open the matching lists.
-* Dedicated Purchases menu with quick search by shop and product.
-* User / Manager security groups. English and French translations.
+* Miscellaneous expenses of each shop (rent, electricity, repairs, transport...), with expense types.
+* Two profiles: User (records the sales, purchases and expenses, only sees his own in the menus of the
+  module) and Manager (sees everything, dashboard, cancellations, setup). "Recorded By" on the orders,
+  purchases and expenses.
+* Dashboard for the managers: one card per shop (and one for all shops) with a period selector, purchases,
+  local sales, stock and expenses. Indicators open the matching lists.
+* Dedicated Purchases, Orders and Expenses menus with quick search by shop, product and user.
+* English and French translations.
 
-Looking for online shops, shared stock, orders and stock dashboards, charts and the online against local
-comparison? See the paid extension "Script Shop Management Pro".
+Looking for online shops, shared stock, charts, expenses and debts linked to the accounting, the real
+turnover collected and the estimated net profit? See the paid extension "Script Shop Management Pro".
 """,
     'author': 'Script Consulting',
     'maintainer': 'Script Consulting',
@@ -27,11 +32,15 @@ comparison? See the paid extension "Script Shop Management Pro".
     'depends': ['point_of_sale', 'purchase', 'stock'],
     'data': [
         'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/shop_expense_type_data.xml',
         'views/pos_config_views.xml',
         'views/product_template_views.xml',
         'views/purchase_order_views.xml',
         'views/stock_picking_views.xml',
         'views/purchase_order_list_views.xml',
+        'views/pos_order_list_views.xml',
+        'views/shop_expense_views.xml',
         'views/shop_dashboard_views.xml',
         'views/shop_menus.xml',
     ],
@@ -39,6 +48,7 @@ comparison? See the paid extension "Script Shop Management Pro".
         'static/description/screenshot_2_dashboard.jpg',
         'static/description/screenshot_1_shops.jpg',
         'static/description/screenshot_3_purchases.jpg',
+        'static/description/screenshot_4_expenses.jpg',
     ],
     'assets': {
         'web.assets_backend': [

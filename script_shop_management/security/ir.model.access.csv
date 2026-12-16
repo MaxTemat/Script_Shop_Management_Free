@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_shop_expense_type_user,shop.expense.type user,model_shop_expense_type,group_shop_user,1,0,0,0
+access_shop_expense_type_manager,shop.expense.type manager,model_shop_expense_type,group_shop_manager,1,1,1,1
+access_shop_expense_user,shop.expense user,model_shop_expense,group_shop_user,1,1,1,1
+access_shop_expense_manager,shop.expense manager,model_shop_expense,group_shop_manager,1,1,1,1

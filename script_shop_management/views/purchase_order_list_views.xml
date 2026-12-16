@@ -10,6 +10,7 @@
                 <field name="date_approve" string="Confirmation Date"/>
                 <field name="partner_id"/>
                 <field name="shop_id"/>
+                <field name="user_id" string="Recorded By" optional="show" widget="many2one_avatar_user"/>
                 <field name="date_planned" optional="show"/>
                 <field name="company_id" column_invisible="True"/>
                 <field name="currency_id" column_invisible="True"/>
@@ -29,6 +30,9 @@
                 <field name="order_line" string="Product"
                        filter_domain="[('order_line.product_id', 'ilike', self)]"/>
                 <field name="partner_id"/>
+                <field name="user_id" string="Recorded By"/>
+                <filter name="filter_mine" string="Recorded by Me" domain="[('user_id', '=', uid)]"/>
+                <separator/>
                 <filter name="filter_confirmed" string="Confirmed"
                         domain="[('state', 'in', ('purchase', 'done'))]"/>
                 <filter name="filter_draft" string="Drafts"
@@ -37,6 +41,7 @@
                     <filter name="group_shop" string="Shop" context="{'group_by': 'shop_id'}"/>
                     <filter name="group_partner" string="Vendor" context="{'group_by': 'partner_id'}"/>
                     <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_user" string="Recorded By" context="{'group_by': 'user_id'}"/>
                 </group>
             </search>
         </field>
@@ -60,5 +65,13 @@
         <field name="view_mode">form</field>
         <field name="view_id" ref="purchase.purchase_order_form"/>
         <field name="act_window_id" ref="shop_purchase_order_action"/>
+    </record>
+
+    <!-- Purchases menu: a user only sees the purchases he recorded (buyer of the order), a manager all of them -->
+    <record id="shop_purchase_order_server_action" model="ir.actions.server">
+        <field name="name">Purchases</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="state">code</field>
+        <field name="code">action = model._get_shop_purchase_action()</field>
     </record>
 </odoo>

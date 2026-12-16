@@ -118,6 +118,31 @@ export class ShopDashboard extends Component {
         const action = xmlid.includes(".") ? xmlid : `script_shop_management.${xmlid}`;
         this.actionService.doAction(action, { additionalContext: context });
     }
+
+    /** Domain of the selected shop, on a model with a shop field (and an online shop field in the extensions). */
+    get shopDomain() {
+        const shop = this.state.shop;
+        if (shop.website_id && !shop.id) {
+            return [["shop_website_id", "=", shop.website_id]];
+        }
+        return shop.id ? [["shop_id", "=", shop.id]] : [];
+    }
+
+    /** Confirmed expenses of the selected shop over the selected period. */
+    openExpenses() {
+        this.actionService.doAction({
+            type: "ir.actions.act_window",
+            name: _t("Miscellaneous expenses"),
+            res_model: "shop.expense",
+            views: [[false, "list"], [false, "form"]],
+            domain: [
+                ["state", "=", "confirmed"],
+                ["date", ">=", this.state.dateFrom],
+                ["date", "<=", this.state.dateTo],
+                ...this.shopDomain,
+            ],
+        });
+    }
 }
 
 registry.category("actions").add("script_shop_management.dashboard", ShopDashboard);

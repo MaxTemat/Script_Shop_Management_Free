@@ -4,8 +4,18 @@
     <menuitem id="menu_shop_root" name="Script Shop Management"
               web_icon="script_shop_management,static/description/icon.png" sequence="50"
               groups="group_shop_user"/>
+    <!-- The dashboard shows the sales: managers only (the server refuses the users too) -->
     <menuitem id="menu_shop_dashboard" name="Dashboard" parent="menu_shop_root"
-              action="shop_dashboard_action" sequence="10"/>
+              action="shop_dashboard_action" sequence="10" groups="group_shop_manager"/>
+    <!-- Purchases, Orders and Expenses: a user sees what he recorded, a manager everything -->
     <menuitem id="menu_shop_purchase" name="Purchases" parent="menu_shop_root"
-              action="shop_purchase_order_action" sequence="20"/>
+              action="shop_purchase_order_server_action" sequence="20"/>
+    <menuitem id="menu_shop_orders" name="Orders" parent="menu_shop_root"
+              action="shop_pos_order_server_action" sequence="30"/>
+    <menuitem id="menu_shop_expenses" name="Expenses" parent="menu_shop_root"
+              action="shop_expense_action" sequence="50"/>
+    <menuitem id="menu_shop_config" name="Configuration" parent="menu_shop_root"
+              sequence="90" groups="group_shop_manager"/>
+    <menuitem id="menu_shop_expense_types" name="Expense Types" parent="menu_shop_config"
+              action="shop_expense_type_action" sequence="10"/>
 </odoo>

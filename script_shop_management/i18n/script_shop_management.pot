@@ -4,9 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 19.0-20251230\n"
 "Report-Msgid-Bugs-To: \n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-11 16:27+0000\n"
+"PO-Revision-Date: 2026-12-11 16:27+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -15,109 +16,38 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: script_shop_management
-#: model:ir.model.fields,field_description:script_shop_management.field_pos_config__is_shop
-msgid "Is a Shop"
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_scope_mixin.py:0
+msgid "%s is not flagged as a shop."
 msgstr ""
 
 #. module: script_shop_management
-#: model:ir.model.fields,help:script_shop_management.field_pos_config__is_shop
-msgid "Check this box to manage this point of sale as a shop in Script Shop Management."
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_expense.py:0
+msgid "A confirmed expense cannot be deleted: a manager can cancel it first."
 msgstr ""
 
 #. module: script_shop_management
-#: model:ir.model.fields,field_description:script_shop_management.field_pos_config__shop_image
-msgid "Shop Image"
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_scope_mixin.py:0
+msgid "A user can only record in his own name."
 msgstr ""
 
 #. module: script_shop_management
-#: model:ir.model.fields,field_description:script_shop_management.field_product_template__shop_ids
-msgid "Available in Shops"
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense__user_id
+#: model:ir.model.fields,help:script_shop_management.field_shop_scope_mixin__user_id
+msgid ""
+"A user only sees what he recorded himself. Only a manager can change it."
 msgstr ""
 
 #. module: script_shop_management
-#: model:ir.model.fields,help:script_shop_management.field_product_template__shop_ids
-msgid "Shops where this product is sold."
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_needaction
+msgid "Action Needed"
 msgstr ""
 
 #. module: script_shop_management
-#: model:ir.model.fields,field_description:script_shop_management.field_purchase_order__shop_id
-#: model:ir.model.fields,field_description:script_shop_management.field_stock_picking__shop_id
-msgid "Destination Shop"
-msgstr ""
-
-#. module: script_shop_management
-#: model:ir.model.fields,help:script_shop_management.field_purchase_order__shop_id
-msgid "Shop that will receive the products of this purchase."
-msgstr ""
-
-#. module: script_shop_management
-#: model:ir.model.fields,help:script_shop_management.field_stock_picking__shop_id
-msgid "Shop this transfer is for: the destination of a receipt, the shop of a delivery."
-msgstr ""
-
-#. module: script_shop_management
-#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
-msgid "Shop"
-msgstr ""
-
-#. module: script_shop_management
-#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
-msgid "Product"
-msgstr ""
-
-#. module: script_shop_management
-#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
-msgid "Status"
-msgstr ""
-
-#. module: script_shop_management
-#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_list
-msgid "Purchases by Shop"
-msgstr ""
-
-#. module: script_shop_management
-#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_list
-#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
-msgid "Reference"
-msgstr ""
-
-#. module: script_shop_management
-#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_list
-msgid "Confirmation Date"
-msgstr ""
-
-#. module: script_shop_management
-#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
-msgid "Search Purchases"
-msgstr ""
-
-#. module: script_shop_management
-#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
-msgid "Confirmed"
-msgstr ""
-
-#. module: script_shop_management
-#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
-msgid "Drafts"
-msgstr ""
-
-#. module: script_shop_management
-#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
-msgid "Vendor"
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-javascript
-#: model:ir.actions.act_window,name:script_shop_management.shop_purchase_order_action
-#: model:ir.ui.menu,name:script_shop_management.menu_shop_purchase
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "Purchases"
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "Stock"
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__active
+msgid "Active"
 msgstr ""
 
 #. module: script_shop_management
@@ -127,15 +57,640 @@ msgid "All shops"
 msgstr ""
 
 #. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
-msgid "Today"
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__amount
+msgid "Amount (as paid)"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense__amount
+msgid "Amount as it was paid, taxes included."
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_expense.py:0
+msgid "An expense is created as a draft, then confirmed."
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_product_product__shop_ids
+#: model:ir.model.fields,field_description:script_shop_management.field_product_template__shop_ids
+msgid "Available in Shops"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_expense__state__cancelled
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
+msgid "Cancelled"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_pos_config__is_shop
+msgid ""
+"Check this box to manage this point of sale as a shop in Script Shop "
+"Management."
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_scope_mixin.py:0
+msgid "Choose the shop."
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__company_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__company_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_scope_mixin__company_id
+msgid "Company"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.ui.menu,name:script_shop_management.menu_shop_config
+msgid "Configuration"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
+msgid "Confirm"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_list
+msgid "Confirmation Date"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_expense__state__confirmed
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
+msgid "Confirmed"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__create_uid
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__create_date
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__currency_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_scope_mixin__currency_id
+msgid "Currency"
 msgstr ""
 
 #. module: script_shop_management
 #. odoo-javascript
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
-msgid "This week"
+msgid "Custom"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.actions.client,name:script_shop_management.shop_dashboard_action
+#: model:ir.ui.menu,name:script_shop_management.menu_shop_dashboard
+msgid "Dashboard"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__date
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
+msgid "Date"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
+msgid "Day"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__name
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
+msgid "Description"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_purchase_order__shop_id
+#: model:ir.model.fields,field_description:script_shop_management.field_stock_picking__shop_id
+msgid "Destination Shop"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_pos_config__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_pos_order__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_product_product__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_product_template__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_dashboard__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_scope_mixin__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_stock_picking__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_expense__state__draft
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
+msgid "Draft"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
+msgid "Drafts"
+msgstr ""
+
+#. module: script_shop_management
+#: model:shop.expense.type,name:script_shop_management.expense_type_utilities
+msgid "Electricity, Water and Internet"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_expense.py:0
+msgid "Enter the amount of the expense."
+msgstr ""
+
+#. module: script_shop_management
+#: model:res.groups,comment:script_shop_management.group_shop_manager
+msgid ""
+"Everything a user does, sees the records of all the users and all the shops, opens the\n"
+"dashboard, cancels the expenses and sets up the shops and the expense types."
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
+msgid "Expense"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.actions.act_window,name:script_shop_management.shop_expense_type_action
+#: model:ir.ui.menu,name:script_shop_management.menu_shop_expense_types
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_type_view_list
+msgid "Expense Types"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.actions.act_window,name:script_shop_management.shop_expense_action
+#: model:ir.ui.menu,name:script_shop_management.menu_shop_expenses
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_list
+msgid "Expenses"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_pos_config__id
+#: model:ir.model.fields,field_description:script_shop_management.field_pos_order__id
+#: model:ir.model.fields,field_description:script_shop_management.field_product_product__id
+#: model:ir.model.fields,field_description:script_shop_management.field_product_template__id
+#: model:ir.model.fields,field_description:script_shop_management.field_purchase_order__id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_dashboard__id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_scope_mixin__id
+#: model:ir.model.fields,field_description:script_shop_management.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense__message_has_error
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_pos_config__is_shop
+msgid "Is a Shop"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__write_uid
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__write_date
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense_type__company_id
+msgid "Leave empty to share the type between the companies."
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Loading…"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Local"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Local sales"
+msgstr ""
+
+#. module: script_shop_management
+#: model:shop.expense.type,name:script_shop_management.expense_type_maintenance
+msgid "Maintenance and Repairs"
+msgstr ""
+
+#. module: script_shop_management
+#: model:res.groups,name:script_shop_management.group_shop_manager
+msgid "Manager"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Miscellaneous expenses"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
+msgid "Month"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__name
+msgid "Name"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "No shop yet: tick \"Is a Shop\" on a point of sale to see it here."
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__note
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
+msgid "Note"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_expense.py:0
+msgid "Only a draft expense can be confirmed."
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_scope_mixin.py:0
+msgid "Only a manager can change: %s."
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_scope_mixin.py:0
+msgid "Only a manager can do this."
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_dashboard.py:0
+msgid "Only a manager can open the shop dashboard."
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_list
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
+msgid "Order"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: model:ir.actions.act_window,name:script_shop_management.shop_pos_order_action
+#: model:ir.actions.server,name:script_shop_management.shop_pos_order_server_action
+#: model:ir.ui.menu,name:script_shop_management.menu_shop_orders
+msgid "Orders"
+msgstr ""
+
+#. module: script_shop_management
+#: model:shop.expense.type,name:script_shop_management.expense_type_other
+msgid "Other"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
+msgid "Paid"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_pos_order
+msgid "Point of Sale Orders"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_product_template
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
+msgid "Product"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_purchase_order
+msgid "Purchase Order"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+#: model:ir.actions.act_window,name:script_shop_management.shop_purchase_order_action
+#: model:ir.actions.server,name:script_shop_management.shop_purchase_order_server_action
+#: model:ir.ui.menu,name:script_shop_management.menu_shop_purchase
+msgid "Purchases"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_list
+msgid "Purchases by Shop"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_list
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
+msgid "Receipt"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__user_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_scope_mixin__user_id
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_list
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_list
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
+msgid "Recorded By"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
+msgid "Recorded by Me"
+msgstr ""
+
+#. module: script_shop_management
+#: model:res.groups,comment:script_shop_management.group_shop_user
+msgid ""
+"Records the sales, the purchases and the expenses of the shops, and only sees what he\n"
+"recorded himself in the menus of the module. No dashboard, no configuration."
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_list
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
+msgid "Reference"
+msgstr ""
+
+#. module: script_shop_management
+#: model:shop.expense.type,name:script_shop_management.expense_type_rent
+msgid "Rent"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
+msgid "Reset to Draft"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.ui.menu,name:script_shop_management.menu_shop_root
+#: model:res.groups.privilege,name:script_shop_management.res_groups_privilege_shop_management
+msgid "Script Shop Management"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
+msgid "Search Expenses"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
+msgid "Search Orders"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
+msgid "Search Purchases"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__shop_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_scope_mixin__shop_id
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_list
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
+msgid "Shop"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_shop_dashboard
+msgid "Shop Dashboard"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_shop_expense
+msgid "Shop Expense"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_shop_expense_type
+msgid "Shop Expense Type"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_pos_config__shop_image
+msgid "Shop Image"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_list
+msgid "Shop Orders"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_shop_scope_mixin
+msgid "Shop Scope"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_purchase_order__shop_id
+msgid "Shop that will receive the products of this purchase."
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_stock_picking__shop_id
+msgid ""
+"Shop this transfer is for: the destination of a receipt, the shop of a "
+"delivery."
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Shops"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_product_product__shop_ids
+#: model:ir.model.fields,help:script_shop_management.field_product_template__shop_ids
+msgid "Shops where this product is sold."
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__state
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
+msgid "Status"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Stock"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__partner_id
+msgid "Supplier"
+msgstr ""
+
+#. module: script_shop_management
+#: model:shop.expense.type,name:script_shop_management.expense_type_supplies
+msgid "Supplies"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.constraint,message:script_shop_management.constraint_shop_expense_check_amount
+msgid "The amount of an expense cannot be negative."
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/purchase_order.py:0
+#: code:addons/script_shop_management/models/shop_scope_mixin.py:0
+#: code:addons/script_shop_management/models/stock_picking.py:0
+msgid "The shop %(shop)s does not belong to the company %(company)s."
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/pos_config.py:0
+msgid ""
+"The warehouse %(warehouse)s is already the stock of the shop %(shop)s. A "
+"warehouse can only belong to one shop: choose another operation type."
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_expense.py:0
+msgid "This expense is already cancelled."
 msgstr ""
 
 #. module: script_shop_management
@@ -147,37 +702,84 @@ msgstr ""
 #. module: script_shop_management
 #. odoo-javascript
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
+msgid "This week"
+msgstr ""
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
 msgid "This year"
 msgstr ""
 
 #. module: script_shop_management
 #. odoo-javascript
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
-msgid "Custom"
+msgid "Today"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_list
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_list
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_list
+msgid "Total"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: script_shop_management
+#: model:shop.expense.type,name:script_shop_management.expense_type_transport
+msgid "Transport"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__type_id
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
+msgid "Type"
+msgstr ""
+
+#. module: script_shop_management
+#: model:res.groups,name:script_shop_management.group_shop_user
+msgid "User"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
+msgid "Vendor"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense__partner_id
+msgid "Who was paid."
 msgstr ""
 
 #. module: script_shop_management
 #. odoo-javascript
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "Shops"
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "shop(s)"
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "No shop yet: tick \"Is a Shop\" on a point of sale to see it here."
+msgid "confirmed expense(s)"
 msgstr ""
 
 #. module: script_shop_management
 #. odoo-javascript
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
 msgid "confirmed order(s)"
+msgstr ""
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
+msgid "e.g. Fridge repair"
 msgstr ""
 
 #. module: script_shop_management
@@ -195,7 +797,7 @@ msgstr ""
 #. module: script_shop_management
 #. odoo-javascript
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "unit(s),"
+msgid "shop(s)"
 msgstr ""
 
 #. module: script_shop_management
@@ -207,57 +809,5 @@ msgstr ""
 #. module: script_shop_management
 #. odoo-javascript
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "Loading…"
-msgstr ""
-
-#. module: script_shop_management
-#: model:ir.actions.client,name:script_shop_management.shop_dashboard_action
-#: model:ir.ui.menu,name:script_shop_management.menu_shop_dashboard
-msgid "Dashboard"
-msgstr ""
-
-#. module: script_shop_management
-#: model:res.groups.privilege,name:script_shop_management.res_groups_privilege_shop_management
-#: model:ir.ui.menu,name:script_shop_management.menu_shop_root
-msgid "Script Shop Management"
-msgstr ""
-
-#. module: script_shop_management
-#: model:res.groups,name:script_shop_management.group_shop_user
-msgid "User"
-msgstr ""
-
-#. module: script_shop_management
-#: model:res.groups,name:script_shop_management.group_shop_manager
-msgid "Manager"
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-python
-#: code:addons/script_shop_management/models/shop_dashboard.py:0
-msgid "You are not allowed to access the shop dashboard."
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-python
-#: code:addons/script_shop_management/models/purchase_order.py:0
-#: code:addons/script_shop_management/models/stock_picking.py:0
-msgid "The shop %(shop)s does not belong to the company %(company)s."
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "Local sales"
-msgstr ""
-
-#. module: script_shop_management
-#. odoo-python
-#: code:addons/script_shop_management/models/pos_config.py:0
-msgid "The warehouse %(warehouse)s is already the stock of the shop %(shop)s. A warehouse can only belong to one shop: choose another operation type."
-msgstr ""
-
-#. module: script_shop_management
-#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_list
-msgid "Total"
+msgid "unit(s),"
 msgstr ""

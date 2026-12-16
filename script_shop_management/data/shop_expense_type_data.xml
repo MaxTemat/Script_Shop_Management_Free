@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="expense_type_maintenance" model="shop.expense.type">
+        <field name="name">Maintenance and Repairs</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="expense_type_utilities" model="shop.expense.type">
+        <field name="name">Electricity, Water and Internet</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="expense_type_rent" model="shop.expense.type">
+        <field name="name">Rent</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="expense_type_transport" model="shop.expense.type">
+        <field name="name">Transport</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="expense_type_supplies" model="shop.expense.type">
+        <field name="name">Supplies</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="expense_type_other" model="shop.expense.type">
+        <field name="name">Other</field>
+        <field name="sequence">70</field>
+    </record>
+</odoo>
