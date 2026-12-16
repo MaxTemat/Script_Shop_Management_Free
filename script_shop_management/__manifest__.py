@@ -25,7 +25,7 @@ Manage your local shops (Point of Sale configurations) from a single Odoo applic
 * Dedicated Purchases, Orders and Expenses menus with quick search by shop, product and user.
 * English and French translations.
 
-Looking for online shops, shared stock, online sales analysis, expenses and debts linked to the accounting, the real
+Looking for local and online shops, shared stock, sales analysis, expenses and debts linked to the accounting, the real
 turnover collected and the estimated net profit? See the paid extension "Script Shop Management Pro".
 """,
     'author': 'Script Consulting',

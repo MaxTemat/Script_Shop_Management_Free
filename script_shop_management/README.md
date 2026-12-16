@@ -33,7 +33,7 @@ les achats et les dépenses par boutique, deux profils (Utilisateur et Responsab
 
 ## Besoin de plus ?
 
-**Script Shop Management Pro** (extension payante) ajoute les boutiques en ligne liées à vos boutiques locales, le stock
+**Script Shop Management Pro** (extension payante) gère vos boutiques locales et en ligne, avec le stock
 partagé, le menu Commandes unifié (caisse + site), le tableau de bord du stock, la comparaison
 en ligne contre local, et surtout la **comptabilité** : dépenses avec facture fournisseur et paiement, pertes de produits
 sorties du stock, dettes clients et fournisseurs, CA réel encaissé et **bénéfice net estimé**.
