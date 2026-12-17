@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251230\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 16:27+0000\n"
-"PO-Revision-Date: 2026-12-11 16:27+0000\n"
+"POT-Creation-Date: 2026-12-17 14:34+0000\n"
+"PO-Revision-Date: 2026-12-17 14:34+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -22,6 +22,11 @@ msgid "%s is not flagged as a shop."
 msgstr "%s n'est pas marqué comme boutique."
 
 #. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_kanban
+msgid "<i class=\"fa fa-map-marker me-1\" title=\"Shop\"/>"
+msgstr "<i class=\"fa fa-map-marker me-1\" title=\"Boutique\"/>"
+
+#. module: script_shop_management
 #. odoo-python
 #: code:addons/script_shop_management/models/shop_expense.py:0
 msgid "A confirmed expense cannot be deleted: a manager can cancel it first."
@@ -31,11 +36,26 @@ msgstr ""
 
 #. module: script_shop_management
 #. odoo-python
+#: code:addons/script_shop_management/wizard/shop_debt_payment_wizard.py:0
+#: model:ir.model.constraint,message:script_shop_management.constraint_shop_debt_payment_check_amount
+msgid "A payment must be positive."
+msgstr "Un paiement doit être positif."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_debt.py:0
+msgid "A refund cannot be recorded as a debt of the customer."
+msgstr ""
+"Un remboursement ne peut pas être enregistré comme une dette du client."
+
+#. module: script_shop_management
+#. odoo-python
 #: code:addons/script_shop_management/models/shop_scope_mixin.py:0
 msgid "A user can only record in his own name."
 msgstr "Un utilisateur ne peut enregistrer qu'en son propre nom."
 
 #. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_debt__user_id
 #: model:ir.model.fields,help:script_shop_management.field_shop_expense__user_id
 #: model:ir.model.fields,help:script_shop_management.field_shop_scope_mixin__user_id
 msgid ""
@@ -45,6 +65,21 @@ msgstr ""
 "responsable peut le modifier."
 
 #. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense_type__account_id
+msgid ""
+"Account of the vendor bill created by the expense. Empty: the default "
+"account of the purchase journal."
+msgstr ""
+"Compte de la facture fournisseur créée par la dépense. Vide : le compte par "
+"défaut du journal des achats."
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__account_payment_id
+msgid "Accounting Payment"
+msgstr "Paiement comptable"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__message_needaction
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_needaction
 msgid "Action Needed"
 msgstr "Action requise"
@@ -61,6 +96,12 @@ msgid "All shops"
 msgstr "Toutes les boutiques"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__amount
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment_wizard__amount
+msgid "Amount"
+msgstr "Montant"
+
+#. module: script_shop_management
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__amount
 msgid "Amount (as paid)"
 msgstr "Montant (tel que payé)"
@@ -71,21 +112,44 @@ msgid "Amount as it was paid, taxes included."
 msgstr "Montant tel qu'il a été payé, taxes comprises."
 
 #. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_debt__amount
+msgid ""
+"Amount owed. For a customer debt, enter the amount tax excluded if you can: "
+"the real turnover of the dashboard is tax excluded."
+msgstr ""
+"Montant dû. Pour une créance client, saisissez si possible le montant hors "
+"taxes : le CA réel du tableau de bord est hors taxes."
+
+#. module: script_shop_management
 #. odoo-python
 #: code:addons/script_shop_management/models/shop_expense.py:0
 msgid "An expense is created as a draft, then confirmed."
 msgstr "Une dépense est créée en brouillon, puis confirmée."
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__message_attachment_count
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_attachment_count
 msgid "Attachment Count"
 msgstr "Nombre de pièces jointes"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__available_quantity
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_kanban
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_list
+msgid "Available"
+msgstr "Disponible"
 
 #. module: script_shop_management
 #: model:ir.model.fields,field_description:script_shop_management.field_product_product__shop_ids
 #: model:ir.model.fields,field_description:script_shop_management.field_product_template__shop_ids
 msgid "Available in Shops"
 msgstr "Disponible dans les boutiques"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Balance at today's date."
+msgstr "Solde à la date du jour."
 
 #. module: script_shop_management
 #. odoo-javascript
@@ -100,15 +164,26 @@ msgid "Best-selling products"
 msgstr "Produits les plus vendus"
 
 #. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_form
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
 msgid "Cancel"
 msgstr "Annuler"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__is_cancelled
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_debt__state__cancelled
 #: model:ir.model.fields.selection,name:script_shop_management.selection__shop_expense__state__cancelled
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_stock_move__state__cancel
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
 msgid "Cancelled"
 msgstr "Annulée"
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_debt_payment__journal_id
+#: model:ir.model.fields,help:script_shop_management.field_shop_debt_payment_wizard__journal_id
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense__journal_id
+msgid "Cash, mobile money or bank journal of the payment."
+msgstr "Journal du paiement : espèces, mobile money ou banque."
 
 #. module: script_shop_management
 #: model:ir.model.fields,help:script_shop_management.field_pos_config__is_shop
@@ -122,13 +197,44 @@ msgstr ""
 #. module: script_shop_management
 #. odoo-python
 #: code:addons/script_shop_management/models/shop_scope_mixin.py:0
+msgid "Choose the journal of the payment (cash, mobile money, bank)."
+msgstr "Choisissez le journal du paiement (espèces, mobile money, banque)."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_expense.py:0
+msgid "Choose the journal the expense is paid from."
+msgstr "Choisissez le journal qui paie la dépense."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_expense.py:0
+msgid "Choose the product and the quantity lost."
+msgstr "Choisissez le produit et la quantité perdue."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_scope_mixin.py:0
 msgid "Choose the shop."
 msgstr "Choisissez la boutique."
 
 #. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_expense.py:0
+msgid "Choose the supplier: the expense is recorded as a vendor bill."
+msgstr ""
+"Choisissez le fournisseur : la dépense est enregistrée comme une facture "
+"fournisseur."
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__company_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__company_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment_wizard__company_id
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__company_id
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__company_id
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_scope_mixin__company_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__company_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock_move__company_id
 msgid "Company"
 msgstr "Société"
 
@@ -152,33 +258,36 @@ msgstr "Date de confirmation"
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
 msgid "Confirmed"
-msgstr "Confirmée"
+msgstr "Confirmés"
 
 #. module: script_shop_management
 #. odoo-javascript
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "confirmed expense(s)"
-msgstr "dépense(s) confirmée(s)"
+msgid "Cost of sales"
+msgstr "Coût des ventes"
 
 #. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "confirmed order(s)"
-msgstr "commande(s) confirmée(s)"
-
-#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__create_uid
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__create_uid
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment_wizard__create_uid
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__create_uid
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__create_uid
 msgid "Created by"
 msgstr "Créé par"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__create_date
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__create_date
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment_wizard__create_date
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__create_date
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__create_date
 msgid "Created on"
 msgstr "Créé le"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__currency_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__currency_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment_wizard__currency_id
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__currency_id
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_scope_mixin__currency_id
 msgid "Currency"
@@ -191,13 +300,34 @@ msgid "Custom"
 msgstr "Personnalisé"
 
 #. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
+#: model:ir.actions.act_window,name:script_shop_management.shop_debt_action_receivable
+msgid "Customer Debts (To Receive)"
+msgstr "Créances clients (à recevoir)"
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_debt__move_id
+msgid ""
+"Customer invoice or vendor bill of the debt: the one of the linked order, or"
+" one created by the debt."
+msgstr ""
+"Facture client ou fournisseur de la dette : celle de la commande liée, ou "
+"celle créée par la dette."
+
+#. module: script_shop_management
 #: model:ir.actions.client,name:script_shop_management.shop_dashboard_action
 #: model:ir.ui.menu,name:script_shop_management.menu_shop_dashboard
+#: model:ir.ui.menu,name:script_shop_management.menu_shop_stock_dashboard
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__date
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__date
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment_wizard__date
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__date
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock_move__date
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
 msgid "Date"
@@ -205,8 +335,28 @@ msgstr "Date"
 
 #. module: script_shop_management
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_move_view_search
 msgid "Day"
 msgstr "Jour"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__debt_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment_wizard__debt_id
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_form
+msgid "Debt"
+msgstr "Dette"
+
+#. module: script_shop_management
+#: model:ir.ui.menu,name:script_shop_management.menu_shop_debts
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_list
+msgid "Debts"
+msgstr "Dettes"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Debts to date"
+msgstr "Dettes à ce jour"
 
 #. module: script_shop_management
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__name
@@ -216,6 +366,8 @@ msgstr "Description"
 
 #. module: script_shop_management
 #: model:ir.model.fields,field_description:script_shop_management.field_purchase_order__shop_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__shop_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock_move__shop_id
 #: model:ir.model.fields,field_description:script_shop_management.field_stock_picking__shop_id
 msgid "Destination Shop"
 msgstr "Boutique de destination"
@@ -227,21 +379,47 @@ msgid "Detail by shop"
 msgstr "Détail par boutique"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__direction
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock_move__direction
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_move_view_search
+msgid "Direction"
+msgstr "Sens"
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_payment_wizard_view_form
+msgid "Discard"
+msgstr "Abandonner"
+
+#. module: script_shop_management
 #: model:ir.model.fields,field_description:script_shop_management.field_pos_config__display_name
 #: model:ir.model.fields,field_description:script_shop_management.field_pos_order__display_name
 #: model:ir.model.fields,field_description:script_shop_management.field_product_product__display_name
 #: model:ir.model.fields,field_description:script_shop_management.field_product_template__display_name
 #: model:ir.model.fields,field_description:script_shop_management.field_purchase_order__display_name
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_dashboard__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment_wizard__display_name
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__display_name
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__display_name
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_scope_mixin__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock_move__display_name
 #: model:ir.model.fields,field_description:script_shop_management.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:script_shop_management.field_stock_warehouse__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
 #. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_stock_move__state__done
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_move_view_search
+msgid "Done"
+msgstr "Terminés"
+
+#. module: script_shop_management
 #: model:ir.model.fields.selection,name:script_shop_management.selection__shop_expense__state__draft
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_stock_move__state__draft
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
 msgid "Draft"
 msgstr "Brouillon"
@@ -252,9 +430,14 @@ msgid "Drafts"
 msgstr "Brouillons"
 
 #. module: script_shop_management
-#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
-msgid "e.g. Fridge repair"
-msgstr "ex. Réparation du réfrigérateur"
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__due_date
+msgid "Due Date"
+msgstr "Échéance"
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_search
+msgid "Due Within 7 Days"
+msgstr "Échéance dans 7 jours"
 
 #. module: script_shop_management
 #: model:shop.expense.type,name:script_shop_management.expense_type_utilities
@@ -268,18 +451,56 @@ msgid "Enter the amount of the expense."
 msgstr "Saisissez le montant de la dépense."
 
 #. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_move_view_search
+msgid "Entries"
+msgstr "Entrées"
+
+#. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_stock_move__direction__in
+msgid "Entry"
+msgstr "Entrée"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Estimated net loss"
+msgstr "Perte nette estimée"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Estimated net profit"
+msgstr "Bénéfice net estimé"
+
+#. module: script_shop_management
 #: model:res.groups,comment:script_shop_management.group_shop_manager
 msgid ""
 "Everything a user does, sees the records of all the users and all the shops, opens the\n"
-"dashboard, cancels the expenses and sets up the shops and the expense types."
+"dashboard, cancels the expenses and the debts, and sets up the shops and the expense types."
 msgstr ""
 "Tout ce que fait un utilisateur, voit les enregistrements de tous les utilisateurs et de toutes\n"
 "les boutiques, ouvre le tableau de bord, annule les dépenses et configure les boutiques et les types de dépenses."
 
 #. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_stock_move__direction__out
+msgid "Exit"
+msgstr "Sortie"
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_move_view_search
+msgid "Exits"
+msgstr "Sorties"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__expense_id
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
 msgid "Expense"
 msgstr "Dépense"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__account_id
+msgid "Expense Account"
+msgstr "Compte de charge"
 
 #. module: script_shop_management
 #: model:ir.actions.act_window,name:script_shop_management.shop_expense_type_action
@@ -308,16 +529,24 @@ msgid "Expenses split"
 msgstr "Répartition des dépenses"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__message_follower_ids
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_follower_ids
 msgid "Followers"
 msgstr "Abonnés"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__message_partner_ids
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Abonnés (partenaires)"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock_move__location_id
+msgid "From"
+msgstr "De"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__has_message
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__has_message
 msgid "Has Message"
 msgstr "A un message"
@@ -329,23 +558,69 @@ msgstr "A un message"
 #: model:ir.model.fields,field_description:script_shop_management.field_product_template__id
 #: model:ir.model.fields,field_description:script_shop_management.field_purchase_order__id
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_dashboard__id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment_wizard__id
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__id
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__id
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_scope_mixin__id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock_move__id
 #: model:ir.model.fields,field_description:script_shop_management.field_stock_picking__id
+#: model:ir.model.fields,field_description:script_shop_management.field_stock_warehouse__id
 msgid "ID"
 msgstr "ID"
 
 #. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_debt__message_needaction
 #: model:ir.model.fields,help:script_shop_management.field_shop_expense__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "Si coché, de nouveaux messages demandent votre attention."
 
 #. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_debt__message_has_error
+#: model:ir.model.fields,help:script_shop_management.field_shop_debt__message_has_sms_error
 #: model:ir.model.fields,help:script_shop_management.field_shop_expense__message_has_error
 #: model:ir.model.fields,help:script_shop_management.field_shop_expense__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Si coché, certains messages ont une erreur d'envoi."
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__image_128
+msgid "Image"
+msgstr "Image"
+
+#. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_stock__stock_status__ok
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_search
+msgid "In Stock"
+msgstr "En stock"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__amount
+msgid "Initial Amount"
+msgstr "Montant initial"
+
+#. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_stock_move__direction__internal
+msgid "Internal"
+msgstr "Interne"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__move_id
+msgid "Invoice"
+msgstr "Facture"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__move_created
+msgid "Invoice Created by the Debt"
+msgstr "Facture créée par la dette"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__message_is_follower
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_is_follower
+msgid "Is Follower"
+msgstr "Est abonné"
 
 #. module: script_shop_management
 #: model:ir.model.fields,field_description:script_shop_management.field_pos_config__is_shop
@@ -353,17 +628,34 @@ msgid "Is a Shop"
 msgstr "Est une boutique"
 
 #. module: script_shop_management
-#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_is_follower
-msgid "Is Follower"
-msgstr "Est abonné"
+#: model:ir.model.fields,field_description:script_shop_management.field_stock_warehouse__is_shop_warehouse
+msgid "Is the Stock of a Shop"
+msgstr "Est le stock d'une boutique"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__journal_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment_wizard__journal_id
+msgid "Journal"
+msgstr "Journal"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__write_date
+msgid "Last Update"
+msgstr "Dernière mise à jour"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__write_uid
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__write_uid
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment_wizard__write_uid
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__write_uid
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__write_uid
 msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__write_date
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__write_date
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment_wizard__write_date
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__write_date
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__write_date
 msgid "Last Updated on"
@@ -388,6 +680,13 @@ msgstr "Chargement…"
 
 #. module: script_shop_management
 #. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Local"
+msgstr "Local"
+
+#. module: script_shop_management
+#. odoo-javascript
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
 msgid "Local sales"
 msgstr "Ventes locales"
@@ -397,6 +696,12 @@ msgstr "Ventes locales"
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
 msgid "Local turnover"
 msgstr "CA local"
+
+#. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_stock__stock_status__low
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_search
+msgid "Low Stock"
+msgstr "Stock faible"
 
 #. module: script_shop_management
 #: model:shop.expense.type,name:script_shop_management.expense_type_maintenance
@@ -409,14 +714,26 @@ msgid "Manager"
 msgstr "Responsable"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__message_has_error
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_has_error
 msgid "Message Delivery error"
 msgstr "Erreur d'envoi du message"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__message_ids
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_ids
 msgid "Messages"
 msgstr "Messages"
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_kanban
+msgid "Minimum"
+msgstr "Minimum"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__min_quantity
+msgid "Minimum Quantity"
+msgstr "Quantité minimale"
 
 #. module: script_shop_management
 #. odoo-javascript
@@ -456,27 +773,63 @@ msgstr ""
 "voir ici."
 
 #. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_search
+msgid "Not Paid"
+msgstr "Non payées"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Not collected"
+msgstr "Non encaissé"
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_expense.py:0
+msgid ""
+"Not enough stock of %(product)s in %(warehouse)s: %(available)s available, "
+"%(needed)s needed."
+msgstr ""
+"Stock insuffisant de %(product)s dans %(warehouse)s : %(available)s "
+"disponible(s), %(needed)s nécessaire(s)."
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__note
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment_wizard__note
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__note
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
 msgid "Note"
 msgstr "Note"
 
 #. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_debt.py:0
+msgid ""
+"Nothing to bill yet on the purchase order %s: receive the products first."
+msgstr ""
+"Rien à facturer pour l'instant sur l'achat %s : réceptionnez d'abord les "
+"produits."
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__message_needaction_counter
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Nombre d'actions"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__message_has_error_counter
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_has_error_counter
 msgid "Number of errors"
 msgstr "Nombre d'erreurs"
 
 #. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_debt__message_needaction_counter
 #: model:ir.model.fields,help:script_shop_management.field_shop_expense__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "Nombre de messages demandant une action"
 
 #. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_debt__message_has_error_counter
 #: model:ir.model.fields,help:script_shop_management.field_shop_expense__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "Nombre de messages avec une erreur d'envoi"
@@ -506,16 +859,21 @@ msgid "Only a manager can open the shop dashboard."
 msgstr "Seul un responsable peut ouvrir le tableau de bord des boutiques."
 
 #. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_debt.py:0
+msgid "Only an open debt can receive a payment."
+msgstr "Seule une dette ouverte peut recevoir un paiement."
+
+#. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_debt__state__open
+msgid "Open"
+msgstr "Ouverte"
+
+#. module: script_shop_management
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_list
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
 msgid "Order"
 msgstr "Commande"
-
-#. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "order(s),"
-msgstr "commande(s),"
 
 #. module: script_shop_management
 #. odoo-javascript
@@ -526,19 +884,74 @@ msgid "Orders"
 msgstr "Commandes"
 
 #. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_form
+msgid "Origin"
+msgstr "Origine"
+
+#. module: script_shop_management
 #: model:shop.expense.type,name:script_shop_management.expense_type_other
 msgid "Other"
 msgstr "Autres"
 
 #. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_stock__stock_status__out
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_search
+msgid "Out of Stock"
+msgstr "En rupture"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__is_overdue
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_form
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_search
+msgid "Overdue"
+msgstr "En retard"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__amount_paid
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_debt__state__paid
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_list
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
 msgid "Paid"
 msgstr "Payé"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__journal_id
+msgid "Paid From"
+msgstr "Payée depuis"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__paid_now
+msgid "Paid Now"
+msgstr "Payée maintenant"
+
+#. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_debt__state__partial
+msgid "Partially Paid"
+msgstr "Partiellement payée"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__partner_id
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_search
+msgid "Partner"
+msgstr "Partenaire"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__payment_ids
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__payment_ids
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_form
+msgid "Payments"
+msgstr "Paiements"
+
+#. module: script_shop_management
 #: model:ir.model,name:script_shop_management.model_pos_config
 msgid "Point of Sale Configuration"
 msgstr "Configuration du point de vente"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__pos_order_id
+msgid "Point of Sale Order"
+msgstr "Commande de caisse"
 
 #. module: script_shop_management
 #: model:ir.model,name:script_shop_management.model_pos_order
@@ -547,10 +960,30 @@ msgstr "Commandes du point de vente"
 
 #. module: script_shop_management
 #: model:ir.model,name:script_shop_management.model_product_template
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__product_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__product_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock_move__product_id
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_move_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_kanban
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_search
 msgid "Product"
 msgstr "Produit"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__categ_id
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_search
+msgid "Product Category"
+msgstr "Catégorie de produit"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__is_product_loss
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__is_product_loss
+#: model:shop.expense.type,name:script_shop_management.expense_type_product_loss
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
+msgid "Product Loss"
+msgstr "Perte de produits"
 
 #. module: script_shop_management
 #: model:ir.model,name:script_shop_management.model_product_product
@@ -559,16 +992,17 @@ msgstr "Variante de produit"
 
 #. module: script_shop_management
 #: model:ir.model,name:script_shop_management.model_purchase_order
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__purchase_order_id
 msgid "Purchase Order"
 msgstr "Bon de commande fournisseur"
 
 #. module: script_shop_management
 #. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
 #: model:ir.actions.act_window,name:script_shop_management.shop_purchase_order_action
 #: model:ir.actions.server,name:script_shop_management.shop_purchase_order_server_action
 #: model:ir.ui.menu,name:script_shop_management.menu_shop_purchase
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
 msgid "Purchases"
 msgstr "Achats"
 
@@ -578,9 +1012,41 @@ msgid "Purchases by Shop"
 msgstr "Achats par boutique"
 
 #. module: script_shop_management
-#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__rating_ids
-msgid "Ratings"
-msgstr "Évaluations"
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__quantity
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__quantity
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock_move__quantity
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_move_view_list
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_list
+msgid "Quantity"
+msgstr "Quantité"
+
+#. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_stock_move__state__assigned
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_move_view_search
+msgid "Ready"
+msgstr "Prêts"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Real turnover"
+msgstr "CA réel"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Real turnover (collected)"
+msgstr "CA réel (encaissé)"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid ""
+"Real turnover (collected) minus the cost of the products sold minus the "
+"confirmed expenses."
+msgstr ""
+"CA réel (encaissé) moins le coût des produits vendus moins les dépenses "
+"confirmées."
 
 #. module: script_shop_management
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_list
@@ -589,8 +1055,11 @@ msgid "Receipt"
 msgstr "Ticket"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__user_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment__user_id
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__user_id
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_scope_mixin__user_id
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_list
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
@@ -600,6 +1069,7 @@ msgid "Recorded By"
 msgstr "Enregistré par"
 
 #. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
@@ -609,23 +1079,43 @@ msgstr "Enregistrés par moi"
 #. module: script_shop_management
 #: model:res.groups,comment:script_shop_management.group_shop_user
 msgid ""
-"Records the sales, the purchases and the expenses of the shops, and only sees what he\n"
+"Records the sales, the purchases, the expenses and the debts of the shops, and only sees what he\n"
 "recorded himself in the menus of the module. No dashboard, no configuration."
 msgstr ""
 "Enregistre les ventes, les achats et les dépenses des boutiques, et ne voit que ce qu'il\n"
 "a enregistré lui-même dans les menus du module. Pas de tableau de bord, pas de configuration."
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock_move__reference
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_list
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
 msgid "Reference"
 msgstr "Référence"
 
 #. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "refund(s)"
-msgstr "remboursement(s)"
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_payment_wizard_view_form
+msgid "Register"
+msgstr "Enregistrer"
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_debt.py:0
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_payment_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_form
+msgid "Register Payment"
+msgstr "Enregistrer un paiement"
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_shop_debt_payment_wizard
+msgid "Register a Debt Payment"
+msgstr "Enregistrer le paiement d'une dette"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__amount_residual
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt_payment_wizard__amount_residual
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_list
+msgid "Remaining"
+msgstr "Reste dû"
 
 #. module: script_shop_management
 #: model:shop.expense.type,name:script_shop_management.expense_type_rent
@@ -633,9 +1123,50 @@ msgid "Rent"
 msgstr "Loyer"
 
 #. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_form
+msgid "Reopen"
+msgstr "Rouvrir"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__reserved_quantity
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_kanban
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_list
+msgid "Reserved"
+msgstr "Réservé"
+
+#. module: script_shop_management
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
 msgid "Reset to Draft"
 msgstr "Remettre en brouillon"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__message_has_sms_error
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Erreur d'envoi du SMS"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "Sales"
+msgstr "Ventes"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid ""
+"Sales tax excluded, net of refunds, plus the credit sales recorded as "
+"customer debts without an order, minus what customers still owe on them (tax"
+" excluded)."
+msgstr ""
+"Ventes HT, nettes des remboursements, plus les ventes à crédit saisies comme"
+" dettes clients sans commande, moins ce que les clients doivent encore "
+"dessus (HT)."
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__scrap_id
+msgid "Scrap"
+msgstr "Rebut"
 
 #. module: script_shop_management
 #: model:ir.ui.menu,name:script_shop_management.menu_shop_root
@@ -644,9 +1175,19 @@ msgid "Script Shop Management"
 msgstr "Script Shop Management"
 
 #. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_search
+msgid "Search Debts"
+msgstr "Rechercher des dettes"
+
+#. module: script_shop_management
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
 msgid "Search Expenses"
 msgstr "Rechercher des dépenses"
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_move_view_search
+msgid "Search Movements"
+msgstr "Rechercher un mouvement"
 
 #. module: script_shop_management
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
@@ -659,17 +1200,34 @@ msgid "Search Purchases"
 msgstr "Rechercher un achat"
 
 #. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_search
+msgid "Search Stock"
+msgstr "Rechercher dans le stock"
+
+#. module: script_shop_management
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense_type__sequence
 msgid "Sequence"
 msgstr "Séquence"
 
 #. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_debt.py:0
+msgid "Set the customer on the order %s before recording its debt."
+msgstr "Renseignez le client de la commande %s avant d'enregistrer sa dette."
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__shop_id
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__shop_id
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_scope_mixin__shop_id
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__shop_name
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock_move__shop_name
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_list
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_move_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_search
 msgid "Shop"
 msgstr "Boutique"
 
@@ -677,6 +1235,23 @@ msgstr "Boutique"
 #: model:ir.model,name:script_shop_management.model_shop_dashboard
 msgid "Shop Dashboard"
 msgstr "Tableau de bord des boutiques"
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_shop_debt
+msgid "Shop Debt"
+msgstr "Dette de boutique"
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_shop_debt_payment
+msgid "Shop Debt Payment"
+msgstr "Paiement de dette de boutique"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
+#: model:ir.actions.act_window,name:script_shop_management.shop_debt_action_payable
+msgid "Shop Debts (To Pay)"
+msgstr "Dettes de la boutique (à payer)"
 
 #. module: script_shop_management
 #: model:ir.model,name:script_shop_management.model_shop_expense
@@ -704,6 +1279,17 @@ msgid "Shop Scope"
 msgstr "Périmètre de boutique"
 
 #. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_shop_stock
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_list
+msgid "Shop Stock"
+msgstr "Stock des boutiques"
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_shop_stock_move
+msgid "Shop Stock Movement"
+msgstr "Mouvement de stock des boutiques"
+
+#. module: script_shop_management
 #: model:ir.model.fields,help:script_shop_management.field_purchase_order__shop_id
 msgid "Shop that will receive the products of this purchase."
 msgstr "Boutique qui recevra les produits de cet achat."
@@ -720,12 +1306,6 @@ msgstr ""
 #. module: script_shop_management
 #. odoo-javascript
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "shop(s)"
-msgstr "boutique(s)"
-
-#. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
 msgid "Shops"
 msgstr "Boutiques"
 
@@ -736,23 +1316,40 @@ msgid "Shops where this product is sold."
 msgstr "Boutiques dans lesquelles ce produit est vendu."
 
 #. module: script_shop_management
-#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__message_has_sms_error
-msgid "SMS Delivery error"
-msgstr "Erreur d'envoi du SMS"
-
-#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__state
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__state
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock_move__state
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_search
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_search
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_move_view_search
 msgid "Status"
 msgstr "Statut"
 
 #. module: script_shop_management
 #. odoo-javascript
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+#: model:ir.actions.act_window,name:script_shop_management.shop_stock_action
+#: model:ir.ui.menu,name:script_shop_management.menu_shop_stock
 msgid "Stock"
 msgstr "Stock"
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_move_view_list
+msgid "Stock Movements"
+msgstr "Mouvements de stock"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__stock_status
+msgid "Stock Status"
+msgstr "État du stock"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__name
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_search
+msgid "Subject"
+msgstr "Objet"
 
 #. module: script_shop_management
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__partner_id
@@ -765,9 +1362,134 @@ msgid "Supplies"
 msgstr "Fournitures"
 
 #. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__deduct_stock
+msgid "Take Out of Stock"
+msgstr "Sortir du stock"
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_debt.py:0
+msgid ""
+"The amount comes from the invoice %s: correct the invoice in Accounting."
+msgstr ""
+"Le montant vient de la facture %s : corrigez la facture dans la "
+"Comptabilité."
+
+#. module: script_shop_management
+#: model:ir.model.constraint,message:script_shop_management.constraint_shop_debt_check_amount
+msgid "The amount of a debt must be positive."
+msgstr "Le montant d'une dette doit être positif."
+
+#. module: script_shop_management
 #: model:ir.model.constraint,message:script_shop_management.constraint_shop_expense_check_amount
 msgid "The amount of an expense cannot be negative."
 msgstr "Le montant d'une dépense ne peut pas être négatif."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_debt.py:0
+msgid ""
+"The amount of the debt (%(amount)s) cannot be lower than what was already "
+"paid (%(paid)s)."
+msgstr ""
+"Le montant de la dette (%(amount)s) ne peut pas être inférieur à ce qui a "
+"déjà été payé (%(paid)s)."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_scope_mixin.py:0
+msgid ""
+"The company %s has no %s journal with a default account: set it up in "
+"Accounting."
+msgstr ""
+"La société %s n'a pas de journal %s avec un compte par défaut : configurez-"
+"le dans la Comptabilité."
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense__deduct_stock
+msgid ""
+"The confirmation takes the quantity out of the stock of the shop (stock "
+"scrap). This cannot be undone."
+msgstr ""
+"La confirmation sort la quantité du stock de la boutique (rebut). C'est "
+"irréversible."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_debt.py:0
+msgid "The debt %s has payments: cancel them first."
+msgstr "La dette %s a des paiements : annulez-les d'abord."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_debt.py:0
+msgid "The debt %s is cancelled: it cannot receive a payment."
+msgstr "La dette %s est annulée : elle ne peut pas recevoir de paiement."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_debt.py:0
+msgid "The debt has payments: its amount can no longer be changed."
+msgstr "La dette a des paiements : son montant ne peut plus être modifié."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_expense.py:0
+msgid "The debt of this expense has payments: cancel them first."
+msgstr "La dette de cette dépense a des paiements : annulez-les d'abord."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_debt.py:0
+msgid "The due date cannot be before the date of the debt."
+msgstr "L'échéance ne peut pas précéder la date de la dette."
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense__is_product_loss
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense_type__is_product_loss
+msgid ""
+"The expense asks for a product and a quantity, and can take the product out "
+"of the stock."
+msgstr ""
+"La dépense demande un produit et une quantité, et peut sortir le produit du "
+"stock."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_debt.py:0
+msgid "The invoice %s is already paid: there is no debt to record."
+msgstr "La facture %s est déjà payée : il n'y a pas de dette à enregistrer."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_debt.py:0
+msgid ""
+"The payment is higher than what remains to be paid on %(debt)s "
+"(%(residual)s)."
+msgstr "Le paiement dépasse le reste dû sur %(debt)s (%(residual)s)."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_expense.py:0
+msgid ""
+"The product %s is not tracked in the stock: it cannot be taken out of it."
+msgstr ""
+"Le produit %s n'est pas suivi en stock : il ne peut pas en être sorti."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_expense.py:0
+msgid ""
+"The product %s is tracked by lot or serial number: scrap it from the "
+"Inventory app."
+msgstr ""
+"Le produit %s est suivi par lot ou numéro de série : mettez-le au rebut "
+"depuis l'application Inventaire."
+
+#. module: script_shop_management
+#: model:ir.model.constraint,message:script_shop_management.constraint_shop_expense_check_quantity
+msgid "The quantity cannot be negative."
+msgstr "La quantité ne peut pas être négative."
 
 #. module: script_shop_management
 #. odoo-python
@@ -776,6 +1498,26 @@ msgstr "Le montant d'une dépense ne peut pas être négatif."
 #: code:addons/script_shop_management/models/stock_picking.py:0
 msgid "The shop %(shop)s does not belong to the company %(company)s."
 msgstr "La boutique %(shop)s n'appartient pas à la société %(company)s."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_expense.py:0
+msgid ""
+"The shop %s has no warehouse: the stock cannot be reduced. Untick \"Take Out"
+" of Stock\" or set the warehouse of the shop."
+msgstr ""
+"La boutique %s n'a pas d'entrepôt : le stock ne peut pas être diminué. "
+"Décochez « Sortir du stock » ou renseignez l'entrepôt de la boutique."
+
+#. module: script_shop_management
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_expense.py:0
+msgid ""
+"The stock was already reduced (scrap %s): this cannot be undone. Enter a "
+"stock adjustment from the Inventory app if needed."
+msgstr ""
+"Le stock a déjà été diminué (rebut %s) : c'est irréversible. Faites un "
+"ajustement de stock depuis l'application Inventaire si besoin."
 
 #. module: script_shop_management
 #. odoo-python
@@ -813,12 +1555,72 @@ msgid "This year"
 msgstr "Cette année"
 
 #. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense__paid_now
+msgid ""
+"Ticked: the vendor bill is paid at once from the payment journal. Unticked: "
+"it stays to be paid and a shop debt is created."
+msgstr ""
+"Cochée : la facture fournisseur est payée tout de suite depuis le journal "
+"choisi. Décochée : elle reste à payer et une dette de la boutique est créée."
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock_move__location_dest_id
+msgid "To"
+msgstr "Vers"
+
+#. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_debt__direction__payable
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_search
+msgid "To Pay"
+msgstr "À payer"
+
+#. module: script_shop_management
+#: model:ir.ui.menu,name:script_shop_management.menu_shop_debts_payable
+msgid "To Pay (Shop)"
+msgstr "À payer (boutique)"
+
+#. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_debt__direction__receivable
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_search
+msgid "To Receive"
+msgstr "À recevoir"
+
+#. module: script_shop_management
+#: model:ir.ui.menu,name:script_shop_management.menu_shop_debts_receivable
+msgid "To Receive (Customers)"
+msgstr "À recevoir (clients)"
+
+#. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_debt__direction
+msgid ""
+"To Receive: a customer owes money to the shop (credit sale). To Pay: the "
+"shop owes money (supplier, lender, expense paid later)."
+msgstr ""
+"À recevoir : un client doit de l'argent à la boutique (vente à crédit). À "
+"payer : la boutique doit de l'argent (fournisseur, prêteur, dépense réglée "
+"plus tard)."
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "To pay"
+msgstr "À payer"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "To receive"
+msgstr "À recevoir"
+
+#. module: script_shop_management
 #. odoo-javascript
 #: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.js:0
 msgid "Today"
 msgstr "Aujourd'hui"
 
 #. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_form
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_list
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_list
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_pos_order_view_list
 #: model_terms:ir.ui.view,arch_db:script_shop_management.shop_purchase_order_view_list
@@ -827,14 +1629,15 @@ msgstr "Total"
 
 #. module: script_shop_management
 #: model:ir.model,name:script_shop_management.model_stock_picking
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock_move__picking_id
 msgid "Transfer"
 msgstr "Transfert"
 
 #. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "transfer(s) received"
-msgstr "transfert(s) reçu(s)"
+#: model:ir.actions.act_window,name:script_shop_management.shop_stock_move_action
+#: model:ir.ui.menu,name:script_shop_management.menu_shop_stock_moves
+msgid "Transfers"
+msgstr "Transferts"
 
 #. module: script_shop_management
 #: model:shop.expense.type,name:script_shop_management.expense_type_transport
@@ -872,10 +1675,10 @@ msgid "Type"
 msgstr "Type"
 
 #. module: script_shop_management
-#. odoo-javascript
-#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
-msgid "unit(s),"
-msgstr "unité(s),"
+#. odoo-python
+#: code:addons/script_shop_management/models/shop_debt.py:0
+msgid "Unsupported search on Overdue."
+msgstr "Recherche non prise en charge sur « En retard »."
 
 #. module: script_shop_management
 #: model:res.groups,name:script_shop_management.group_shop_user
@@ -888,16 +1691,93 @@ msgid "Vendor"
 msgstr "Fournisseur"
 
 #. module: script_shop_management
-#: model:ir.model.fields,help:script_shop_management.field_shop_expense__website_message_ids
-msgid "Website communication history"
-msgstr "Historique des échanges sur le site web"
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__move_id
+msgid "Vendor Bill"
+msgstr "Facture fournisseur"
 
 #. module: script_shop_management
+#: model:ir.model.fields.selection,name:script_shop_management.selection__shop_stock_move__state__waiting
+msgid "Waiting"
+msgstr "En attente"
+
+#. module: script_shop_management
+#: model:ir.model,name:script_shop_management.model_stock_warehouse
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_stock__warehouse_id
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_stock_view_search
+msgid "Warehouse"
+msgstr "Entrepôt"
+
+#. module: script_shop_management
+#: model:ir.model.fields,field_description:script_shop_management.field_shop_debt__website_message_ids
 #: model:ir.model.fields,field_description:script_shop_management.field_shop_expense__website_message_ids
 msgid "Website Messages"
 msgstr "Messages du site web"
 
 #. module: script_shop_management
+#: model:ir.model.fields,help:script_shop_management.field_shop_debt__website_message_ids
+#: model:ir.model.fields,help:script_shop_management.field_shop_expense__website_message_ids
+msgid "Website communication history"
+msgstr "Historique des échanges sur le site web"
+
+#. module: script_shop_management
 #: model:ir.model.fields,help:script_shop_management.field_shop_expense__partner_id
 msgid "Who was paid."
 msgstr "Qui a été payé."
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "confirmed expense(s)"
+msgstr "dépense(s) confirmée(s)"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "confirmed order(s)"
+msgstr "commande(s) confirmée(s)"
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_expense_view_form
+msgid "e.g. Fridge repair"
+msgstr "ex. Réparation du réfrigérateur"
+
+#. module: script_shop_management
+#: model_terms:ir.ui.view,arch_db:script_shop_management.shop_debt_view_form
+msgid "e.g. Goods sold on credit"
+msgstr "ex. Marchandises vendues à crédit"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "late"
+msgstr "en retard"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "order(s),"
+msgstr "commande(s),"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "refund(s)"
+msgstr "remboursement(s)"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "shop(s)"
+msgstr "boutique(s)"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "transfer(s) received"
+msgstr "transfert(s) reçu(s)"
+
+#. module: script_shop_management
+#. odoo-javascript
+#: code:addons/script_shop_management/static/src/dashboard/shop_dashboard.xml:0
+msgid "unit(s),"
+msgstr "unité(s),"

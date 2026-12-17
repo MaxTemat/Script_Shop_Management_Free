@@ -8,6 +8,8 @@
             <list string="Expense Types" editable="bottom">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
+                <field name="is_product_loss"/>
+                <field name="account_id" options="{'no_create': True}"/>
                 <field name="company_id" groups="base.group_multi_company"/>
             </list>
         </field>
@@ -47,10 +49,11 @@
                 <header>
                     <button name="action_confirm" string="Confirm" type="object" class="btn-primary"
                             invisible="state != 'draft'"/>
+                    <!-- A stock scrap cannot be undone -->
                     <button name="action_cancel" string="Cancel" type="object"
-                            invisible="state == 'cancelled'" groups="script_shop_management.group_shop_manager"/>
+                            invisible="state == 'cancelled' or scrap_id" groups="script_shop_management.group_shop_manager"/>
                     <button name="action_draft" string="Reset to Draft" type="object"
-                            invisible="state == 'draft'" groups="script_shop_management.group_shop_manager"/>
+                            invisible="state == 'draft' or scrap_id" groups="script_shop_management.group_shop_manager"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
                 </header>
                 <sheet>
@@ -61,16 +64,35 @@
                     <group>
                         <group name="main">
                             <field name="type_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="is_product_loss" invisible="True"/>
                             <field name="shop_id" options="{'no_create': True}" readonly="state != 'draft'"
                                    required="True"/>
-                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="partner_id" readonly="state != 'draft'"
+                                   invisible="is_product_loss" required="not is_product_loss"/>
                         </group>
                         <group name="payment">
                             <field name="date" readonly="state != 'draft'"/>
                             <field name="currency_id" invisible="True"/>
                             <field name="amount" widget="monetary" readonly="state != 'draft'"/>
+                            <field name="paid_now" readonly="state != 'draft'" invisible="is_product_loss"/>
+                            <field name="journal_id" options="{'no_create': True}" readonly="state != 'draft'"
+                                   invisible="is_product_loss or not paid_now" required="paid_now and not is_product_loss"/>
+                            <field name="move_id" invisible="not move_id"/>
+                            <field name="payment_ids" widget="many2many_tags" invisible="not payment_ids"
+                                   groups="account.group_account_invoice"/>
                             <field name="user_id" widget="many2one_avatar_user" readonly="True"/>
                             <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group string="Product Loss" invisible="not is_product_loss">
+                        <group>
+                            <field name="product_id" options="{'no_create': True}"
+                                   required="is_product_loss" readonly="state != 'draft'"/>
+                            <field name="quantity" required="is_product_loss" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="deduct_stock" readonly="state != 'draft'"/>
+                            <field name="scrap_id" invisible="not scrap_id"/>
                         </group>
                     </group>
                     <field name="note" placeholder="Note" readonly="state != 'draft'"/>

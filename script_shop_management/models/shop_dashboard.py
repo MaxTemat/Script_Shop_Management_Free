@@ -15,8 +15,8 @@ TOP_LIMIT = 5
 class ShopDashboard(models.AbstractModel):
     """Data provider of the Script Shop Management dashboard (no table).
 
-    A dashboard scope is a local shop (point of sale) or all the local shops. The hooks `_get_scope` and
-    `_get_extra_data` let an extension module widen the scope and add indicators.
+    A dashboard scope is a local shop (point of sale) or all the local shops. An extension module can widen the scope
+    (`_get_scope`): every indicator receives the records of the scope.
     """
     _name = 'shop.dashboard'
     _description = "Shop Dashboard"
@@ -91,18 +91,21 @@ class ShopDashboard(models.AbstractModel):
             'sales': self._get_sales(**scope),
             'stock': self._get_stock(**scope),
             'expenses': self._get_expenses(**scope),
+            'receivables': self._get_open_debts('receivable', **scope),
+            'payables': self._get_open_debts('payable', **scope),
             'timeline': self._get_timeline(**scope),
             'by_shop': self._get_by_shop(**scope) if not (shop_id or website_id) else [],
             'top_products': self._get_products(most=True, **scope),
             'flop_products': self._get_products(most=False, **scope),
         }
-        data.update(self._get_extra_data(shop_id=shop_id, website_id=website_id, **scope))
+        sales, expenses = data['sales'], data['expenses']
+        data['result'] = {
+            'collected': sales['collected_revenue'],
+            'cost': sales['cost'],
+            'expenses': expenses['amount'],
+            'amount': sales['collected_revenue'] - sales['cost'] - expenses['amount'],
+        }
         return data
-
-    @api.model
-    def _get_extra_data(self, **scope):
-        """Hook: indicators added by the extension modules."""
-        return {}
 
     # ----------------------------------------------------------------------- sales
 
@@ -117,14 +120,36 @@ class ShopDashboard(models.AbstractModel):
 
     @api.model
     def _get_sales(self, shops, start, end, **kw):
-        """Sales of the local shops (point of sale orders, refunds counted as negative orders)."""
+        """Sales of the local shops (point of sale orders, refunds counted as negative orders).
+
+        Real turnover (collected), tax excluded: the sales, with the credit sales recorded as debts without an
+        order, minus what customers still owe on them.
+        """
         orders = self._get_sold_orders(shops, start, end)
         refunds = orders.filtered('is_refund')
+        amount = sum(orders.mapped('amount_total'))
+        revenue = amount - sum(orders.mapped('amount_tax'))
+        unpaid = self._get_unpaid_receivables(shops, start, end, **kw)
+        credit_sales = self._get_credit_sales(shops, start, end, **kw)
         return {
             'count': len(orders) - len(refunds),
             'refund_count': len(refunds),
-            'amount': sum(orders.mapped('amount_total')),
+            'amount': amount,
+            'real_revenue': revenue,  # tax excluded, net of refunds
+            'unpaid': unpaid,
+            'credit_sales': credit_sales,
+            'collected_revenue': revenue + credit_sales - unpaid,
+            'cost': self._get_cost_of_sales(shops, start, end, **kw),
         }
+
+    @api.model
+    def _get_cost_of_sales(self, shops, start, end, **kw):
+        """Cost of the products sold, from their cost price."""
+        cost = 0.0
+        for line in self.env['pos.order.line'].sudo().search([
+                ('order_id', 'in', self._get_sold_orders(shops, start, end).ids)]):
+            cost += line.total_cost if line.is_total_cost_computed else line.qty * line.product_id.standard_price
+        return cost
 
     # -------------------------------------------------------------------- purchases
 
@@ -186,8 +211,9 @@ class ShopDashboard(models.AbstractModel):
         return first, last
 
     @api.model
-    def _get_expense_shop_domain(self, shops, **kw):
-        return Domain('shop_id', 'in', shops.ids)
+    def _get_shop_scope_domain(self, shops, **kw):
+        """Records of a shop model (expense, debt) of the scope."""
+        return Domain('company_id', 'in', self.env.companies.ids) & Domain('shop_id', 'in', shops.ids)
 
     @api.model
     def _get_confirmed_expenses(self, shops, start, end, **kw):
@@ -196,8 +222,7 @@ class ShopDashboard(models.AbstractModel):
             ('state', '=', 'confirmed'),
             ('date', '>=', first),
             ('date', '<=', last),
-            ('company_id', 'in', self.env.companies.ids),
-        ]) & Domain(self._get_expense_shop_domain(shops, **kw)))
+        ]) & self._get_shop_scope_domain(shops, **kw))
 
     @api.model
     def _get_expenses(self, shops, start, end, **kw):
@@ -209,6 +234,76 @@ class ShopDashboard(models.AbstractModel):
             by_type.append({'id': expense_type.id, 'name': expense_type.name, 'amount': amount, 'count': count})
         by_type.sort(key=lambda line: -line['amount'])
         return {'amount': sum(expenses.mapped('amount')), 'count': len(expenses), 'by_type': by_type}
+
+    # ------------------------------------------------------------------------ debts
+
+    @api.model
+    def _get_no_order_domain(self):
+        """Debts that are not linked to an order of the shop."""
+        return Domain('pos_order_id', '=', False)
+
+    @api.model
+    def _get_debt_order_domain(self, shops, start, end, **kw):
+        """Debts linked to an order of the period."""
+        return Domain('pos_order_id', 'in', self._get_sold_orders(shops, start, end).ids)
+
+    @api.model
+    def _get_unpaid_receivables(self, shops, start, end, **kw):
+        """What customers still owe, tax excluded, on the sales of the period.
+
+        The debts linked to an order of the period, and the debts without an order dated in the period (credit
+        sales, see _get_credit_sales).
+        """
+        first, last = self._get_day_range(start, end)
+        no_order = self._get_no_order_domain() & Domain([('date', '>=', first), ('date', '<=', last)])
+        debts = self.env['shop.debt'].search(
+            Domain([('direction', '=', 'receivable'), ('state', 'in', ('open', 'partial'))])
+            & self._get_shop_scope_domain(shops, **kw)
+            & (no_order | self._get_debt_order_domain(shops, start, end, **kw)))
+        return sum(self._untaxed(debt, debt.amount_residual) for debt in debts)
+
+    @api.model
+    def _get_credit_sales(self, shops, start, end, **kw):
+        """Credit sales recorded as a customer debt without an order, tax excluded, dated in the period.
+
+        Their invoice is a sale that no order counts.
+        """
+        first, last = self._get_day_range(start, end)
+        debts = self.env['shop.debt'].search(
+            Domain([('direction', '=', 'receivable'), ('state', '!=', 'cancelled'),
+                    ('date', '>=', first), ('date', '<=', last)])
+            & self._get_no_order_domain() & self._get_shop_scope_domain(shops, **kw))
+        return sum(self._untaxed(debt, debt.amount) for debt in debts)
+
+    @api.model
+    def _untaxed(self, debt, value):
+        """Tax excluded part of an amount of a debt, from the taxes of its invoice."""
+        move = debt.move_id.sudo()
+        if move and move.currency_id.compare_amounts(move.amount_total, 0) > 0:
+            return value * move.amount_untaxed / move.amount_total
+        return value
+
+    @api.model
+    def _get_open_debts(self, direction, shops, **kw):
+        """Balance at today's date (not a period figure) of the open debts, and what is overdue."""
+        debts = self.env['shop.debt'].search(Domain([
+            ('direction', '=', direction), ('state', 'in', ('open', 'partial')),
+        ]) & self._get_shop_scope_domain(shops, **kw))
+        overdue = debts.filtered('is_overdue')
+        return {
+            'amount': sum(debts.mapped('amount_residual')),
+            'count': len(debts),
+            'overdue_amount': sum(overdue.mapped('amount_residual')),
+            'overdue_count': len(overdue),
+        }
+
+    @api.model
+    def _get_shop_debts(self, shops, **kw):
+        """Open debts of a single shop, for the detail by shop."""
+        return {
+            'receivables': self._get_open_debts('receivable', shops, **kw)['amount'],
+            'payables': self._get_open_debts('payable', shops, **kw)['amount'],
+        }
 
     # --------------------------------------------------------------------- timeline
 
@@ -261,7 +356,7 @@ class ShopDashboard(models.AbstractModel):
 
     @api.model
     def _get_by_shop(self, shops, start, end, **kw):
-        """Turnover (tax excluded) and expenses of each shop, for the "all shops" card."""
+        """Turnover (tax excluded), expenses and debts of each shop, for the "all shops" card."""
         orders = self._get_sold_orders(shops, start, end)
         result = []
         for shop in shops:
@@ -271,6 +366,7 @@ class ShopDashboard(models.AbstractModel):
                 'name': shop.name,
                 'amount': round(sum(shop_orders.mapped('amount_total')) - sum(shop_orders.mapped('amount_tax')), 2),
                 'expenses': self._get_expenses(shop, start, end)['amount'],
+                **self._get_shop_debts(shop),
             })
         return result
 

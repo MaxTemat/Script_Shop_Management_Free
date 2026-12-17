@@ -164,6 +164,18 @@ export class ShopDashboard extends Component {
         });
     }
 
+    /** Debts still to be paid (balance of today, not of the period): "receivable" or "payable". */
+    openDebts(direction) {
+        this.actionService.doAction({
+            type: "ir.actions.act_window",
+            name: direction === "receivable" ? _t("Customer Debts (To Receive)") : _t("Shop Debts (To Pay)"),
+            res_model: "shop.debt",
+            views: [[false, "list"], [false, "form"]],
+            domain: [["direction", "=", direction], ["state", "in", ["open", "partial"]], ...this.shopDomain],
+            context: { default_direction: direction },
+        });
+    }
+
     // ---------------------------------------------------------------------- charts
 
     get shareTitle() {

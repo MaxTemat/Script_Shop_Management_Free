@@ -3,3 +3,10 @@ access_shop_expense_type_user,shop.expense.type user,model_shop_expense_type,gro
 access_shop_expense_type_manager,shop.expense.type manager,model_shop_expense_type,group_shop_manager,1,1,1,1
 access_shop_expense_user,shop.expense user,model_shop_expense,group_shop_user,1,1,1,1
 access_shop_expense_manager,shop.expense manager,model_shop_expense,group_shop_manager,1,1,1,1
+access_shop_stock_user,shop.stock user,model_shop_stock,group_shop_user,1,0,0,0
+access_shop_stock_move_user,shop.stock.move user,model_shop_stock_move,group_shop_user,1,0,0,0
+access_shop_debt_user,shop.debt user,model_shop_debt,group_shop_user,1,1,1,0
+access_shop_debt_manager,shop.debt manager,model_shop_debt,group_shop_manager,1,1,1,1
+access_shop_debt_payment_user,shop.debt.payment user,model_shop_debt_payment,group_shop_user,1,0,1,0
+access_shop_debt_payment_manager,shop.debt.payment manager,model_shop_debt_payment,group_shop_manager,1,1,1,1
+access_shop_debt_payment_wizard_user,shop.debt.payment.wizard user,model_shop_debt_payment_wizard,group_shop_user,1,1,1,1

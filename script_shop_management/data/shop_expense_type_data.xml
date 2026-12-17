@@ -4,6 +4,11 @@
         <field name="name">Maintenance and Repairs</field>
         <field name="sequence">10</field>
     </record>
+    <record id="expense_type_product_loss" model="shop.expense.type">
+        <field name="name">Product Loss</field>
+        <field name="sequence">20</field>
+        <field name="is_product_loss" eval="True"/>
+    </record>
     <record id="expense_type_utilities" model="shop.expense.type">
         <field name="name">Electricity, Water and Internet</field>
         <field name="sequence">30</field>

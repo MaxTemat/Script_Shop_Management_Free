@@ -8,3 +8,6 @@ from . import shop_dashboard
 from . import stock_picking
 from . import shop_scope_mixin
 from . import shop_expense
+from . import shop_debt
+from . import stock_warehouse
+from . import shop_stock

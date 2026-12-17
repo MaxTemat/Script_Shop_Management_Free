@@ -314,3 +314,38 @@ $shop-sky: #0ea5e9;
         }
     }
 }
+
+// ---- Turnover, result and debts cards
+.o_shop_dashboard .o_shop_kpi {
+    &.o_shop_kpi_revenue .o_shop_kpi_icon { background: linear-gradient(135deg, #10b981, #14b8a6); }
+    &.o_shop_kpi_result .o_shop_kpi_icon { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+    &.o_shop_kpi_debts .o_shop_kpi_icon { background: linear-gradient(135deg, #f59e0b, #ec4899); }
+
+    &.o_shop_kpi_revenue { --shop-kpi-accent: linear-gradient(90deg, #10b981, #14b8a6); }
+    &.o_shop_kpi_result { --shop-kpi-accent: linear-gradient(90deg, #6366f1, #8b5cf6); }
+    &.o_shop_kpi_debts { --shop-kpi-accent: linear-gradient(90deg, #f59e0b, #ec4899); }
+
+    .o_shop_debt_line {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.1rem 0.35rem;
+        margin: 0 -0.35rem;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        strong { white-space: nowrap; }
+        &:hover { background: rgba(99, 102, 241, 0.08); }
+    }
+}
+
+// ---- KPI grid: 2 rows of 4 equal cards
+.o_shop_dashboard .o_shop_kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    @media (max-width: 1199px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (max-width: 575px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

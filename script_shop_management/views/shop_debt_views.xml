@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="shop_debt_view_list" model="ir.ui.view">
+        <field name="name">shop.debt.list</field>
+        <field name="model">shop.debt</field>
+        <field name="arch" type="xml">
+            <list string="Debts" decoration-danger="is_overdue" decoration-muted="state in ('paid', 'cancelled')">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="direction" widget="badge" optional="hide"
+                       decoration-success="direction == 'receivable'" decoration-warning="direction == 'payable'"/>
+                <field name="shop_id"/>
+                <field name="due_date"/>
+                <field name="user_id" optional="show" widget="many2one_avatar_user"/>
+                <field name="is_overdue" column_invisible="True"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="amount" sum="Total" widget="monetary" optional="show"/>
+                <field name="amount_paid" sum="Paid" widget="monetary" optional="show"/>
+                <field name="amount_residual" sum="Remaining" widget="monetary"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'"
+                       decoration-info="state == 'open'" decoration-warning="state == 'partial'"
+                       decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="shop_debt_view_form" model="ir.ui.view">
+        <field name="name">shop.debt.form</field>
+        <field name="model">shop.debt</field>
+        <field name="arch" type="xml">
+            <form string="Debt">
+                <header>
+                    <button name="action_register_payment" string="Register Payment" type="object"
+                            class="btn-primary" invisible="state not in ('open', 'partial')"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state == 'cancelled'" groups="script_shop_management.group_shop_manager"/>
+                    <button name="action_reopen" string="Reopen" type="object"
+                            invisible="state != 'cancelled'" groups="script_shop_management.group_shop_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,partial,paid"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Overdue" bg_color="text-bg-danger" invisible="not is_overdue"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Goods sold on credit"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="direction" readonly="id"/>
+                            <field name="partner_id"/>
+                            <field name="shop_id" options="{'no_create': True}" required="True"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="user_id" widget="many2one_avatar_user" readonly="True"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="due_date"/>
+                            <field name="is_overdue" invisible="True"/>
+                            <field name="currency_id" invisible="True"/>
+                            <!-- once recorded, only a manager corrects the amount -->
+                            <field name="amount" widget="monetary" readonly="move_id and not move_created"
+                                   groups="script_shop_management.group_shop_manager"/>
+                            <field name="amount" widget="monetary" readonly="id"
+                                   groups="!script_shop_management.group_shop_manager"/>
+                            <field name="amount_paid" widget="monetary"/>
+                            <field name="amount_residual" widget="monetary" class="fw-bold"/>
+                            <field name="move_id" invisible="not move_id"/>
+                            <field name="move_created" invisible="True"/>
+                        </group>
+                    </group>
+                    <group string="Origin">
+                        <group>
+                            <field name="pos_order_id" options="{'no_create': True}"
+                                   invisible="direction != 'receivable'"/>
+                            <field name="purchase_order_id" options="{'no_create': True}"
+                                   invisible="direction != 'payable'"/>
+                            <field name="expense_id" options="{'no_create': True}"
+                                   invisible="direction != 'payable'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Payments" name="payments">
+                            <field name="payment_ids" readonly="True">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="journal_id"/>
+                                    <field name="note"/>
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="amount" sum="Total" widget="monetary"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="shop_debt_view_search" model="ir.ui.view">
+        <field name="name">shop.debt.search</field>
+        <field name="model">shop.debt</field>
+        <field name="arch" type="xml">
+            <search string="Search Debts">
+                <field name="name" string="Subject"/>
+                <field name="partner_id"/>
+                <field name="shop_id" domain="[('is_shop', '=', True)]"/>
+                <field name="user_id"/>
+                <filter name="filter_mine" string="Recorded by Me" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="filter_receivable" string="To Receive" domain="[('direction', '=', 'receivable')]"/>
+                <filter name="filter_payable" string="To Pay" domain="[('direction', '=', 'payable')]"/>
+                <separator/>
+                <filter name="filter_open" string="Not Paid"
+                        domain="[('state', 'in', ('open', 'partial'))]"/>
+                <filter name="filter_overdue" string="Overdue" domain="[('is_overdue', '=', True)]"/>
+                <filter name="filter_due_soon" string="Due Within 7 Days"
+                        domain="[('state', 'in', ('open', 'partial')), ('due_date', '&gt;=', context_today().strftime('%Y-%m-%d')),
+                                 ('due_date', '&lt;=', (context_today() + datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_paid" string="Paid" domain="[('state', '=', 'paid')]"/>
+                <group>
+                    <filter name="group_shop" string="Shop" context="{'group_by': 'shop_id'}"/>
+                    <filter name="group_partner" string="Partner" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_user" string="Recorded By" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_direction" string="Direction" context="{'group_by': 'direction'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="shop_debt_action_receivable" model="ir.actions.act_window">
+        <field name="name">Customer Debts (To Receive)</field>
+        <field name="res_model">shop.debt</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="shop_debt_view_search"/>
+        <field name="domain">[('direction', '=', 'receivable')]</field>
+        <field name="context">{'default_direction': 'receivable', 'search_default_filter_open': 1, 'search_default_group_shop': 1}</field>
+    </record>
+
+    <record id="shop_debt_action_payable" model="ir.actions.act_window">
+        <field name="name">Shop Debts (To Pay)</field>
+        <field name="res_model">shop.debt</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="shop_debt_view_search"/>
+        <field name="domain">[('direction', '=', 'payable')]</field>
+        <field name="context">{'default_direction': 'payable', 'search_default_filter_open': 1, 'search_default_group_shop': 1}</field>
+    </record>
+
+    <!-- Register a payment -->
+    <record id="shop_debt_payment_wizard_view_form" model="ir.ui.view">
+        <field name="name">shop.debt.payment.wizard.form</field>
+        <field name="model">shop.debt.payment.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Register Payment">
+                <group>
+                    <group>
+                        <field name="debt_id"/>
+                        <field name="currency_id" invisible="True"/>
+                        <field name="amount_residual" widget="monetary"/>
+                    </group>
+                    <group>
+                        <field name="date"/>
+                        <field name="amount" widget="monetary"/>
+                        <field name="company_id" invisible="True"/>
+                        <field name="journal_id" options="{'no_create': True}"/>
+                        <field name="note"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_register" string="Register" type="object" class="btn-primary"/>
+                    <button string="Discard" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

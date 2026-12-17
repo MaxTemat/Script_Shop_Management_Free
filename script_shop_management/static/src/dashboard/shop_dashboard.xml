@@ -77,7 +77,17 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="o_shop_kpi o_shop_kpi_stock">
+                        <div class="o_shop_kpi o_shop_kpi_revenue"
+                             title="Sales tax excluded, net of refunds, plus the credit sales recorded as customer debts without an order, minus what customers still owe on them (tax excluded).">
+                            <div class="o_shop_kpi_icon"><i class="fa fa-line-chart"/></div>
+                            <div>
+                                <div class="o_shop_kpi_label">Real turnover (collected)</div>
+                                <div class="o_shop_kpi_value" t-esc="money(state.data.sales.collected_revenue)"/>
+                                <div class="o_shop_kpi_hint">Not collected <t t-esc="money(state.data.sales.unpaid)"/></div>
+                            </div>
+                        </div>
+                        <div class="o_shop_kpi o_shop_kpi_stock" role="button"
+                             t-on-click="() => this.openList('shop_stock_action', 'shop_id', 'shop_website_id')">
                             <div class="o_shop_kpi_icon"><i class="fa fa-cubes"/></div>
                             <div>
                                 <div class="o_shop_kpi_label">Stock</div>
@@ -88,12 +98,44 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="o_shop_kpi o_shop_kpi_result"
+                             title="Real turnover (collected) minus the cost of the products sold minus the confirmed expenses.">
+                            <div class="o_shop_kpi_icon"><i class="fa fa-balance-scale"/></div>
+                            <div>
+                                <t t-set="is_loss" t-value="state.data.result.amount &lt; 0"/>
+                                <div t-if="is_loss" class="o_shop_kpi_label text-danger">Estimated net loss</div>
+                                <div t-else="" class="o_shop_kpi_label">Estimated net profit</div>
+                                <div t-attf-class="o_shop_kpi_value #{is_loss ? 'text-danger' : ''}"
+                                     t-esc="money(state.data.result.amount)"/>
+                                <div class="o_shop_kpi_hint">Cost of sales <t t-esc="money(state.data.result.cost)"/></div>
+                            </div>
+                        </div>
                         <div class="o_shop_kpi o_shop_kpi_expenses" role="button" t-on-click="() => this.openExpenses()">
                             <div class="o_shop_kpi_icon"><i class="fa fa-money"/></div>
                             <div>
                                 <div class="o_shop_kpi_label">Miscellaneous expenses</div>
                                 <div class="o_shop_kpi_value" t-esc="money(state.data.expenses.amount)"/>
                                 <div class="o_shop_kpi_hint"><t t-esc="state.data.expenses.count"/> confirmed expense(s)</div>
+                            </div>
+                        </div>
+                        <div class="o_shop_kpi o_shop_kpi_debts" title="Balance at today's date.">
+                            <div class="o_shop_kpi_icon"><i class="fa fa-hourglass-half"/></div>
+                            <div class="flex-grow-1">
+                                <div class="o_shop_kpi_label">Debts to date</div>
+                                <div class="o_shop_debt_line" role="button" t-on-click="() => this.openDebts('receivable')">
+                                    <span>To receive</span>
+                                    <strong t-esc="money(state.data.receivables.amount)"/>
+                                </div>
+                                <div t-if="state.data.receivables.overdue_amount" class="o_shop_kpi_hint text-danger">
+                                    <t t-esc="money(state.data.receivables.overdue_amount)"/> late
+                                </div>
+                                <div class="o_shop_debt_line" role="button" t-on-click="() => this.openDebts('payable')">
+                                    <span>To pay</span>
+                                    <strong t-esc="money(state.data.payables.amount)"/>
+                                </div>
+                                <div t-if="state.data.payables.overdue_amount" class="o_shop_kpi_hint text-danger">
+                                    <t t-esc="money(state.data.payables.overdue_amount)"/> late
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -121,6 +163,8 @@
                                             <th/>
                                             <th class="text-end">Turnover</th>
                                             <th class="text-end">Miscellaneous expenses</th>
+                                            <th class="text-end">To receive</th>
+                                            <th class="text-end">To pay</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -128,6 +172,8 @@
                                             <td t-esc="line.name"/>
                                             <td class="text-end" t-esc="money(line.amount)"/>
                                             <td class="text-end" t-esc="money(line.expenses)"/>
+                                            <td class="text-end" t-esc="money(line.receivables)"/>
+                                            <td class="text-end" t-esc="money(line.payables)"/>
                                         </tr>
                                     </tbody>
                                 </table>

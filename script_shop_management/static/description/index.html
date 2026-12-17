@@ -1,10 +1,10 @@
 <section style="padding: 32px 0; text-align: center;">
     <h1 style="font-weight: 700;">Script Shop Management</h1>
     <p style="font-size: 1.25rem; max-width: 800px; margin: 12px auto;">
-        Manage your local shops from a single Odoo application: the products of each shop, purchases and expenses
-        by shop, a User and a Manager profile, and a dashboard with charts of purchases, sales, stock and expenses.
+        Manage your local shops from a single Odoo application: products, purchases, stock, expenses and debts linked
+        to the accounting, and a dashboard that shows what each shop really earns you.
     </p>
-    <p><b>Odoo 19.0</b> &middot; Point of Sale &middot; Purchase &middot; Inventory &middot; LGPL-3 &middot; <b>Free</b></p>
+    <p><b>Odoo 19.0</b> &middot; Point of Sale &middot; Purchase &middot; Inventory &middot; Accounting &middot; LGPL-3 &middot; <b>Free</b></p>
     <div style="text-align: center;">
         <img src="screenshot_1_shops.jpg" alt="Shop cards"
              style="max-width: 100%; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); margin: 16px 0;"/>
@@ -29,17 +29,43 @@
     </div>
     <div class="row">
         <div class="col-md-4" style="padding: 12px;">
-            <h4>Miscellaneous expenses</h4>
-            <p>Rent, electricity, repairs, transport... recorded shop by shop, with their type, supplier and amount. Six expense types to start with, editable.</p>
+            <h4>Clear stock</h4>
+            <p>The products of each shop as cards with their status: in stock, low stock or out of stock. List view and history of the transfers.</p>
         </div>
         <div class="col-md-4" style="padding: 12px;">
             <h4>Each one their role</h4>
-            <p>The <b>User</b> records the sales, purchases and expenses and only sees his own. The <b>Manager</b> sees everything, opens the dashboard and cancels.</p>
+            <p>The <b>User</b> records the sales, purchases, expenses and debts and only sees his own. The <b>Manager</b> sees everything, opens the dashboard and cancels.</p>
         </div>
         <div class="col-md-4" style="padding: 12px;">
             <h4>Recorded By</h4>
-            <p>Orders, purchases and expenses show who recorded them, with a <i>Recorded by Me</i> filter and a grouping by user.</p>
+            <p>Orders, purchases, expenses and debts show who recorded them, with a <i>Recorded by Me</i> filter and a grouping by user.</p>
         </div>
+    </div>
+</section>
+
+<section style="padding: 24px 0;">
+    <h2 style="text-align: center;">Expenses and debts linked to the accounting</h2>
+    <div class="row">
+        <div class="col-md-4" style="padding: 12px;">
+            <h4>One expense, the accounting up to date</h4>
+            <p>Rent, electricity, repairs, transport... Confirming an expense creates its <b>vendor bill</b>, then its <b>payment</b> from the journal you choose (cash, mobile money, bank), reconciled with the bill. Paid later? A shop debt is created on the bill.</p>
+        </div>
+        <div class="col-md-4" style="padding: 12px;">
+            <h4>Customer and supplier debts</h4>
+            <p>Credit sales and what the shop owes, with due dates, overdue filters and partial payments. A debt on an order reuses its invoice; each payment is a native payment reconciled with the invoice.</p>
+        </div>
+        <div class="col-md-4" style="padding: 12px;">
+            <h4>Product losses</h4>
+            <p>Breakage, expiry, theft: a product loss takes the quantity out of the stock of the shop with a native scrap, worth its cost price.</p>
+        </div>
+    </div>
+    <div style="text-align: center;">
+        <img src="screenshot_4_expenses.jpg" alt="Expense with its vendor bill and payment"
+             style="max-width: 100%; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); margin: 16px 0;"/>
+    </div>
+    <div style="text-align: center;">
+        <img src="screenshot_6_debts.jpg" alt="Customer debts"
+             style="max-width: 100%; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); margin: 16px 0;"/>
     </div>
 </section>
 
@@ -48,8 +74,10 @@
     <ul style="max-width: 800px; margin: 0 auto;">
         <li>One card per shop, plus a card for <b>all the shops</b>.</li>
         <li>Period selector: today, this week, this month, this year or custom dates.</li>
-        <li>Four indicators: <b>purchases</b>, <b>local sales</b>, <b>stock</b> and <b>miscellaneous expenses</b>.</li>
-        <li><b>Charts</b>: turnover, purchases and expenses curves, turnover by shop, expenses by type, detail by shop, best-selling and least-selling products.</li>
+        <li><b>Purchases</b>, <b>local sales</b>, <b>real turnover collected</b>, <b>stock</b>, <b>estimated net profit</b>, <b>expenses</b> and <b>debts to date</b>.</li>
+        <li><b>Real turnover collected</b>: sales tax excluded, credit sales included, minus what customers still owe.</li>
+        <li><b>Estimated net profit</b>: real turnover minus the cost of the products sold minus the expenses. Shown as an <b>estimated net loss</b>, in red, when it is negative.</li>
+        <li><b>Charts</b>: turnover, purchases and expenses curves, turnover by shop, expenses by type, detail by shop with its debts, best-selling and least-selling products.</li>
         <li>One click on an indicator opens the matching list, already filtered on the shop.</li>
         <li>Only the managers open it: the server refuses the users too, the turnover stays confidential.</li>
     </ul>
@@ -61,12 +89,16 @@
         <img src="screenshot_5_charts.jpg" alt="Dashboard charts"
              style="max-width: 100%; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); margin: 16px 0;"/>
     </div>
+</section>
+
+<section style="padding: 24px 0;">
+    <h2 style="text-align: center;">The stock and the purchases of each shop</h2>
     <div style="text-align: center;">
-        <img src="screenshot_3_purchases.jpg" alt="Purchases by shop"
+        <img src="screenshot_7_stock.jpg" alt="Stock by shop"
              style="max-width: 100%; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); margin: 16px 0;"/>
     </div>
     <div style="text-align: center;">
-        <img src="screenshot_4_expenses.jpg" alt="Expenses by shop"
+        <img src="screenshot_3_purchases.jpg" alt="Purchases by shop"
              style="max-width: 100%; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); margin: 16px 0;"/>
     </div>
 </section>
@@ -74,31 +106,31 @@
 <section style="padding: 24px 0;">
     <h2 style="text-align: center;">Security and languages</h2>
     <ul style="max-width: 800px; margin: 0 auto;">
-        <li><b>User</b>: records the sales, purchases and expenses of the shops, and only sees what he recorded in the menus of the app. No dashboard, no configuration.</li>
-        <li><b>Manager</b>: sees everything in all the shops, opens the dashboard, cancels the expenses and sets up the shops and the expense types.</li>
+        <li><b>User</b>: records the sales, purchases, expenses and debts of the shops, and only sees what he recorded in the menus of the app. No dashboard, no configuration.</li>
+        <li><b>Manager</b>: sees everything in all the shops, opens the dashboard, cancels the expenses and the debts, and sets up the shops and the expense types.</li>
         <li>The Point of Sale and Purchase apps keep working as usual: session closing, refunds and receptions, even with several sellers.</li>
         <li>Multi-company rules. Available in <b>English</b> and <b>French</b>.</li>
     </ul>
 </section>
 
 <section style="padding: 24px 0;">
-    <h2 style="text-align: center;">Need more?</h2>
+    <h2 style="text-align: center;">Do you also sell online?</h2>
     <p style="max-width: 800px; margin: 0 auto;">
-        <b>Script Shop Management Pro</b> manages your local and online shops together, with shared
-        stock, a unified Orders menu, a stock dashboard and an online against local comparison, and above all
-        the <b>accounting</b>: expenses with their vendor bill and payment, product losses taken out of the stock,
-        customer and supplier debts, the real turnover collected and the <b>estimated net profit</b>.
+        <b>Script Shop Management Pro</b> manages your <b>local and online shops</b> together: websites as shops, shared
+        stock, the point of sale and website orders on one list, the online sales in the dashboard and an online
+        against local comparison.
     </p>
 </section>
 
 <section style="padding: 24px 0;">
     <h2 style="text-align: center;">Getting started</h2>
     <ol style="max-width: 800px; margin: 0 auto;">
-        <li>Install <i>Script Shop Management</i> (it needs Point of Sale, Purchase and Inventory).</li>
+        <li>Install <i>Script Shop Management</i> (it needs Point of Sale, Purchase, Inventory and Accounting).</li>
         <li>Give each person a <i>Script Shop Management</i> profile: User (seller) or Manager.</li>
         <li>Open your Point of Sale configuration, tick <i>Is a Shop</i> and add an image. Give each shop its own warehouse.</li>
         <li>On your products, fill <i>Available in Shops</i>.</li>
-        <li>Record the expenses in <i>Script Shop Management &rsaquo; Expenses</i> and confirm them.</li>
+        <li>Check that the company has a cash journal (and your mobile money or bank journals) and a purchase journal.</li>
+        <li>Record the <i>Expenses</i> and the <i>Debts</i> in the menus of the app.</li>
         <li>The manager opens <i>Script Shop Management &rsaquo; Dashboard</i>.</li>
     </ol>
     <p style="text-align: center; margin-top: 16px;"><b>Note:</b> this app contains Python code, so it is not available on Odoo Online. Use Odoo.sh or an on-premise installation.</p>
@@ -109,19 +141,21 @@
 <section style="padding: 24px 0;">
     <h1 style="text-align: center; font-weight: 700;">Version fran&ccedil;aise</h1>
     <p style="font-size: 1.15rem; max-width: 800px; margin: 12px auto; text-align: center;">
-        Pilotez vos boutiques locales depuis une seule application Odoo : les produits de chaque boutique, les achats et les
-        d&eacute;penses par boutique, deux profils et un tableau de bord avec graphiques des achats, ventes, stock et d&eacute;penses.
+        Pilotez vos boutiques locales depuis une seule application Odoo : produits, achats, stock, d&#233;penses et dettes
+        reli&#233;es &#224; la comptabilit&#233;, et un tableau de bord qui dit ce que chaque boutique vous rapporte vraiment.
     </p>
     <ul style="max-width: 800px; margin: 0 auto;">
-        <li><b>Boutiques locales</b> : cochez &laquo; Est une boutique &raquo; sur un point de vente et ajoutez une image.</li>
-        <li><b>Produits par boutique</b> : la caisse d'une boutique ne charge que les produits qui lui sont assign&eacute;s.</li>
-        <li><b>Boutique de destination</b> sur les achats et les transferts de stock. Les menus Achats et Commandes les listent avec une recherche rapide par boutique, par article et par auteur.</li>
-        <li><b>D&eacute;penses diverses</b> : loyer, &eacute;lectricit&eacute;, r&eacute;parations, transport&hellip; boutique par boutique, avec leur type, leur fournisseur et leur montant.</li>
-        <li><b>Deux profils</b> : l'<b>Utilisateur</b> enregistre les ventes, les achats et les d&eacute;penses et ne voit que les siens ; le <b>Responsable</b> voit tout, ouvre le tableau de bord, annule et configure. Champ &laquo; Enregistr&eacute; par &raquo; sur les commandes, achats et d&eacute;penses.</li>
-        <li><b>Tableau de bord</b> (Responsable) : une carte par boutique et une carte &laquo; Toutes les boutiques &raquo;, s&eacute;lecteur de p&eacute;riode, achats, ventes locales, stock et d&eacute;penses diverses. Un clic ouvre la liste concern&eacute;e.</li>
-        <li><b>Graphiques</b> : courbes du CA, des achats et des d&eacute;penses, CA par boutique, d&eacute;penses par type, d&eacute;tail par boutique, produits les plus et les moins vendus.</li>
-        <li><b>S&eacute;curit&eacute;</b> : r&egrave;gles multi-soci&eacute;t&eacute;s. Disponible en fran&ccedil;ais et en anglais.</li>
-        <li><b>Besoin de plus ?</b> <b>Script Shop Management Pro</b> g&egrave;re vos boutiques locales et en ligne, avec le stock partag&eacute;, l'analyse des ventes locales et en ligne, et surtout la comptabilit&eacute; : d&eacute;penses avec facture fournisseur et paiement, dettes clients et fournisseurs, CA r&eacute;el encaiss&eacute; et b&eacute;n&eacute;fice net estim&eacute;.</li>
+        <li><b>Boutiques locales</b> : cochez &#171; Est une boutique &#187; sur un point de vente et ajoutez une image.</li>
+        <li><b>Produits par boutique</b> : la caisse d'une boutique ne charge que les produits qui lui sont assign&#233;s.</li>
+        <li><b>Boutique de destination</b> sur les achats et les transferts de stock, avec recherche rapide par boutique, par article et par auteur.</li>
+        <li><b>Stock</b> : vos articles en cartes avec leur &#233;tat (en stock, stock faible, rupture) et l'historique des transferts.</li>
+        <li><b>D&#233;penses reli&#233;es &#224; la comptabilit&#233;</b> : la confirmation cr&#233;e la facture fournisseur et son paiement (esp&#232;ces, mobile money, banque), ou une dette si la d&#233;pense est pay&#233;e plus tard. Une perte de produit sort le stock de la boutique.</li>
+        <li><b>Dettes</b> clients et fournisseurs : &#233;ch&#233;ances, retards, paiements partiels ; chaque paiement est un paiement comptable lettr&#233; avec la facture.</li>
+        <li><b>Tableau de bord</b> (Responsable) : achats, ventes locales, <b>CA r&#233;el encaiss&#233;</b>, stock, <b>b&#233;n&#233;fice net estim&#233;</b> (ou perte nette estim&#233;e, en rouge), d&#233;penses et dettes &#224; ce jour, par boutique et par p&#233;riode.</li>
+        <li><b>Graphiques</b> : courbes du CA, des achats et des d&#233;penses, CA par boutique, d&#233;penses par type, d&#233;tail par boutique, produits les plus et les moins vendus.</li>
+        <li><b>Deux profils</b> : l'<b>Utilisateur</b> enregistre les ventes, les achats, les d&#233;penses et les dettes et ne voit que les siens ; le <b>Responsable</b> voit tout, ouvre le tableau de bord, annule et configure.</li>
+        <li><b>S&#233;curit&#233;</b> : r&#232;gles multi-soci&#233;t&#233;s. Disponible en fran&#231;ais et en anglais.</li>
+        <li><b>Vous vendez aussi en ligne ?</b> <b>Script Shop Management Pro</b> g&#232;re ensemble vos boutiques locales et en ligne : sites web marqu&#233;s comme boutiques, stock partag&#233;, commandes de caisse et du site sur une seule liste, comparaison en ligne contre local.</li>
     </ul>
     <p style="text-align: center; margin-top: 16px;"><b>&Agrave; noter :</b> cette application contient du code Python, elle n'est donc pas disponible sur Odoo Online (Odoo.sh ou installation sur serveur).</p>
 </section>

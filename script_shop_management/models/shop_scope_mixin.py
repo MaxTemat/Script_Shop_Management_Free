@@ -63,3 +63,59 @@ class ShopScopeMixin(models.AbstractModel):
     def _check_shop_manager(self):
         if not self._is_shop_manager():
             raise AccessError(_("Only a manager can do this."))
+
+    # -------------------------------------------------------------------------- shop
+
+    def _get_shop(self):
+        """The shop of the record (hook: an extension adds other kinds of shops)."""
+        self.ensure_one()
+        return self.shop_id
+
+    def _get_shop_values(self):
+        """Values giving the same shop to another record (hook)."""
+        self.ensure_one()
+        return {'shop_id': self.shop_id.id}
+
+    def _get_shop_warehouse(self):
+        """Warehouse holding the stock of the shop: the one of its point of sale."""
+        self.ensure_one()
+        return self.shop_id.picking_type_id.warehouse_id
+
+    # -------------------------------------------------------------------- accounting
+
+    @api.model
+    def _get_default_payment_journal(self, company=None):
+        """Cash journal of the company, used as default to pay an expense or a debt."""
+        company = company or self.env.company
+        return self.env['account.journal'].search(
+            [('type', '=', 'cash'), ('company_id', '=', company.id)], limit=1)
+
+    def _register_move_payment(self, move, journal, amount, date, memo=None):
+        """Pay an invoice or a vendor bill with a native payment, reconciled with it."""
+        if not journal:
+            raise ValidationError(_("Choose the journal of the payment (cash, mobile money, bank)."))
+        wizard = self.env['account.payment.register'].sudo().with_company(move.company_id).with_context(
+            active_model='account.move', active_ids=move.ids,
+        ).create({
+            'journal_id': journal.id,
+            'payment_date': date,
+            'amount': amount,
+            'communication': memo or move.name,
+        })
+        return wizard._create_payments()
+
+    def _cancel_account_payments(self, payments):
+        """Cancel native payments: their reconciliation with the invoice is undone."""
+        for payment in payments.sudo().filtered(lambda p: p.state != 'canceled'):
+            payment.action_draft()
+            payment.action_cancel()
+
+    def _get_journal_account(self, journal_type, company):
+        """Default account of the sale or purchase journal of the company."""
+        journal = self.env['account.journal'].sudo().search(
+            [('type', '=', journal_type), ('company_id', '=', company.id)], limit=1)
+        if not journal.default_account_id:
+            raise ValidationError(_(
+                "The company %s has no %s journal with a default account: set it up in Accounting.",
+                company.name, journal_type))
+        return journal, journal.default_account_id

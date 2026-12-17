@@ -14,6 +14,20 @@
               action="shop_pos_order_server_action" sequence="30"/>
     <menuitem id="menu_shop_expenses" name="Expenses" parent="menu_shop_root"
               action="shop_expense_action" sequence="50"/>
+    <!-- Stock of the shops -->
+    <menuitem id="menu_shop_stock" name="Stock" parent="menu_shop_root" sequence="40"/>
+    <menuitem id="menu_shop_stock_dashboard" name="Dashboard" parent="menu_shop_stock"
+              action="shop_stock_action" sequence="10"/>
+    <menuitem id="menu_shop_stock_moves" name="Transfers" parent="menu_shop_stock"
+              action="shop_stock_move_action" sequence="20"/>
+
+    <!-- Debts -->
+    <menuitem id="menu_shop_debts" name="Debts" parent="menu_shop_root" sequence="60"/>
+    <menuitem id="menu_shop_debts_receivable" name="To Receive (Customers)" parent="menu_shop_debts"
+              action="shop_debt_action_receivable" sequence="10"/>
+    <menuitem id="menu_shop_debts_payable" name="To Pay (Shop)" parent="menu_shop_debts"
+              action="shop_debt_action_payable" sequence="20"/>
+
     <menuitem id="menu_shop_config" name="Configuration" parent="menu_shop_root"
               sequence="90" groups="group_shop_manager"/>
     <menuitem id="menu_shop_expense_types" name="Expense Types" parent="menu_shop_config"

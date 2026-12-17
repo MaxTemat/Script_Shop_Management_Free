@@ -6,12 +6,12 @@
         <field name="category_id" ref="base.module_category_sales"/>
     </record>
 
-    <!-- User: records the sales, purchases and expenses of the shops, only sees what he recorded himself -->
+    <!-- User: records the sales, purchases, expenses and debts of the shops, only sees what he recorded himself -->
     <record id="group_shop_user" model="res.groups">
         <field name="name">User</field>
         <field name="sequence">10</field>
         <field name="privilege_id" ref="res_groups_privilege_shop_management"/>
-        <field name="comment">Records the sales, the purchases and the expenses of the shops, and only sees what he
+        <field name="comment">Records the sales, the purchases, the expenses and the debts of the shops, and only sees what he
 recorded himself in the menus of the module. No dashboard, no configuration.</field>
         <field name="implied_ids" eval="[
             (4, ref('point_of_sale.group_pos_user')),
@@ -26,7 +26,7 @@ recorded himself in the menus of the module. No dashboard, no configuration.</fi
         <field name="sequence">20</field>
         <field name="privilege_id" ref="res_groups_privilege_shop_management"/>
         <field name="comment">Everything a user does, sees the records of all the users and all the shops, opens the
-dashboard, cancels the expenses and sets up the shops and the expense types.</field>
+dashboard, cancels the expenses and the debts, and sets up the shops and the expense types.</field>
         <field name="implied_ids" eval="[
             (4, ref('group_shop_user')),
             (4, ref('point_of_sale.group_pos_manager')),
@@ -72,6 +72,57 @@ dashboard, cancels the expenses and sets up the shops and the expense types.</fi
     <record id="shop_expense_manager_rule" model="ir.rule">
         <field name="name">Shop expense: manager sees and changes all</field>
         <field name="model_id" ref="model_shop_expense"/>
+        <field name="groups" eval="[(4, ref('group_shop_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Stock and stock movements of the shops: multi-company -->
+    <record id="shop_stock_company_rule" model="ir.rule">
+        <field name="name">Shop stock: multi-company</field>
+        <field name="model_id" ref="model_shop_stock"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="shop_stock_move_company_rule" model="ir.rule">
+        <field name="name">Shop stock movement: multi-company</field>
+        <field name="model_id" ref="model_shop_stock_move"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- Debts: multi-company -->
+    <record id="shop_debt_company_rule" model="ir.rule">
+        <field name="name">Shop debt: multi-company</field>
+        <field name="model_id" ref="model_shop_debt"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="shop_debt_payment_company_rule" model="ir.rule">
+        <field name="name">Shop debt payment: multi-company</field>
+        <field name="model_id" ref="model_shop_debt_payment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- User: only what he recorded himself. Manager: everything (the rules of a user's groups add up). -->
+    <record id="shop_debt_user_rule" model="ir.rule">
+        <field name="name">Shop debt: user sees his own</field>
+        <field name="model_id" ref="model_shop_debt"/>
+        <field name="groups" eval="[(4, ref('group_shop_user'))]"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+    </record>
+    <record id="shop_debt_manager_rule" model="ir.rule">
+        <field name="name">Shop debt: manager sees all</field>
+        <field name="model_id" ref="model_shop_debt"/>
+        <field name="groups" eval="[(4, ref('group_shop_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="shop_debt_payment_user_rule" model="ir.rule">
+        <field name="name">Shop debt payment: user sees the payments of his debts</field>
+        <field name="model_id" ref="model_shop_debt_payment"/>
+        <field name="groups" eval="[(4, ref('group_shop_user'))]"/>
+        <field name="domain_force">[('debt_id.user_id', '=', user.id)]</field>
+    </record>
+    <record id="shop_debt_payment_manager_rule" model="ir.rule">
+        <field name="name">Shop debt payment: manager sees all</field>
+        <field name="model_id" ref="model_shop_debt_payment"/>
         <field name="groups" eval="[(4, ref('group_shop_manager'))]"/>
         <field name="domain_force">[(1, '=', 1)]</field>
     </record>
